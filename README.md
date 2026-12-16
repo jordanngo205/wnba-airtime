@@ -1,97 +1,133 @@
-# WNBA Airtime: time zones, tip times and the body clock
+# WNBA Airtime: does flying across time zones change how teams play?
 
-**Question.** Does it matter what time a game starts *on the away team's body clock*?
-Example: Toronto plays in LA. A 4pm PT tip is 7pm in Toronto, which is normal. A 7pm PT tip is
-10pm in Toronto, which is late. Do teams play worse in the late case? And is flying east or west harder?
+**Question.** Does travel make WNBA teams play worse? Here that means distance, time zones, and what
+time the game starts *on the visiting team's body clock*. Take a game in LA: a 4pm PT tip is 7pm back
+in Toronto or New York, while a 7pm PT tip is 10pm there. Is a team "sleepy" in the late case? And is
+flying east harder than flying west? The idea came from the NFL game in Australia.
 
-Prompted by the NFL game in Australia, where one team arrived early and the other arrived late.
-Earlier work on the NBA is listed under [Prior work](#prior-work).
+**Interactive page:** <https://claude.ai/artifact/2obwS9zAgU8MqRcPKcm91S>. It has:
+
+* a flight map of any team's season that you can "play";
+* a travel board (km, zone changes, back-to-backs, 3-in-4s, rest edge) for every season since 2003;
+* charts of the findings below.
+
+## The short answer
+
+1. **Jet lag used to cost road teams, and it mostly disappeared around 2017.** From 2003 to 2016,
+   a late body-clock tip after flying west cost visitors **8–9 points of win chance**. The first game
+   after flying 2–3 zones east cost **6–8 points**. From 2017 on, both are near zero. The drop came
+   *before* full-time charter flights started in 2024, so charters aren't the main explanation.
+2. **The raw numbers mislead.** East Coast teams win only 35% on West Coast trips, against 45% for
+   West Coast teams on East Coast trips. That looks like a jet-lag story, but it mostly reflects
+   West-based teams being stronger for 20 years (53% overall win rate against 49%). Compare each team
+   with itself in the same season and both directions are **40%**.
+3. **Players don't shoot worse after travel.** Each player is compared with their own road shooting
+   that season. FG%, 3P% and **FT%** are unchanged after late west trips, early east trips, the first
+   game after flying east, and road back-to-backs. FT% is the cleanest test because no one is guarding
+   the shooter. Every 95% range includes zero.
+4. **No tired-legs fade.** Late-tip visitors don't fall apart in the 4th quarter. Each quarter's margin
+   is within ±0.35 points of normal.
+5. **Distance alone does nothing measurable.** Every extra 1,000 km flown changes net rating by
+   −0.29 (p = 0.22). No franchise is significantly hurt by distance.
+6. **Single-season, single-team travel charts are noise.** The NBA write-up we were sent fits one
+   regression line per team for one season. Fit the same lines with game order shuffled at random and
+   they swing just as much: SD 4.60 real against 4.63 shuffled.
+7. **Home-court advantage keeps shrinking, but not because of travel.** Home teams won 61% in 2003–15
+   and 54% in 2024–26. The drop is the same whether the visitor flew across the country or came from
+   next door.
+8. **Rest matters less than you'd think.** Playing on less rest than the opponent is worth about
+   ±0.4 points of margin, which is not significant. 3-in-4 stretches happen in about 5% of games, and
+   5-in-7 never does.
+9. **Playoffs.** Home teams win 68% against visitors 2–3 zones away and 62% against nearby visitors.
+   Adjusted for team strength that gap is +6.7 points (p = 0.10). It is suggestive, not proven.
+
+![era](figures/14_era_trend.png)
+![raw vs fair](figures/05_raw_vs_fair_zones.png)
+![tip on the body clock](figures/06_body_clock_tip.png)
+![player shooting](figures/11_player_shooting.png)
+![distance](figures/08_distance_scatter.png)
+![noise](figures/10_single_season_noise.png)
+![home court](figures/12_home_court_trend.png)
+![2026 travel load](figures/13_travel_load.png)
+
+Other figures:
+
+* `figures/07_quarters.png`: quarter by quarter;
+* `figures/09_team_scatter.png`: one panel per franchise;
+* `figures/01`–`04`: exposure and the first-round models.
 
 ## Data
 
-* **Source:** ESPN WNBA schedules and team box scores, from the
-  [sportsdataverse](https://github.com/sportsdataverse/wehoop-wnba-data) releases.
-* **Sample:** regular-season games from 2003 to 2026. The 2020 single-site bubble is dropped, and so
-  are All-Star, Commissioner's Cup final and playoff games. That leaves **5,045 games (10,090 team-games)**.
-* **Time and place:** every tip time is in UTC. Each venue city has its own time zone, so Phoenix with
-  no daylight saving and Toronto/Vancouver are handled correctly. From that we get the local tip time,
-  the time on the away team's **home clock**, and the time on a **modelled body clock**. The body clock
-  shifts about 1.5 h per day after flying west and 1 h per day after flying east, a standard
-  jet-lag rule of thumb.
+* **Source:** ESPN WNBA schedules, team box scores and player box scores, from the
+  [sportsdataverse-data](https://github.com/sportsdataverse/sportsdataverse-data/releases) releases.
+* **Sample:** regular-season games from 2003 to 2026, which is **5,045 games (10,090 team-games)**.
+  The 2020 single-site bubble is dropped. Playoff games are analysed separately.
+* **Time and place:** tip times come in UTC. Each venue city has its own time zone, so Arizona's lack
+  of daylight saving and Toronto are handled correctly. From that we get:
+  * the local tip time;
+  * the tip time on the visitors' **home clock**;
+  * the tip time on a **modelled body clock**, which adapts about 1.5 h a day after flying west and
+    1 h a day after flying east.
+* **Travel:** flights are inferred from the sequence of game cities as great-circle km. The first trip
+  from home counts.
 
 ## Performance variables
 
 | Group | Variables |
 |---|---|
-| Result | point margin, win |
+| Result | win, point margin |
 | Efficiency | net / offensive / defensive rating (per 100 possessions) |
-| Shooting (fatigue-sensitive) | eFG%, 3P%, FT% |
-| Ball control / effort | turnover %, offensive rebound %, fouls, pace |
-| Late-game fade | 1st-half vs 2nd-half margin, 4th-quarter margin (2006 onward, when quarters began) |
+| Shooting (fatigue-sensitive) | eFG%, 3P%, FT%; player FG%, 3P%, FT%, points, turnovers against the player's own road average |
+| Ball control / effort | turnover %, offensive rebound %, pace |
+| Late-game fade | half and quarter margins (quarters from 2006) |
 
 ## Method
 
-The model is OLS with **team-season and opponent-season fixed effects**, so each team is compared
-with itself in the same season, against an opponent of known strength. Controls are home court, own
-back-to-back and opponent back-to-back. Standard errors are clustered by game. The baseline is an away
-game played within one zone of home.
+Comparisons are "fair": OLS with **team-season and opponent-season fixed effects**. Each team is
+compared with itself in the same season, against an opponent of known strength. Controls are home
+court, own back-to-back and opponent back-to-back. Standard errors are clustered by game. The baseline
+is a road game played within one zone of home.
 
-## Findings (short version)
+Player shooting is compared with each player's own leave-one-out road average that season, with
+bootstrap ranges by game.
 
-![exposure](figures/01_home_clock_exposure.png)
+## Are the sites we were sent usable?
 
-1. **The scenario you described is the normal case, not the exception.** When a team plays 2–3 zones
-   west of home, **73%** of tips are 8:45pm or later on its home clock (7pm PT = 10pm ET). When a team
-   plays 2–3 zones east, 74% of tips are 4–6pm on its home clock, and 18% are before 2pm.
-2. **Distance from the home time zone has almost no effect on its own.** Teams playing 2–3 zones west
-   or east are within ±0.1 point of the baseline (`results/m1_zones_from_home.csv`).
-3. **Late body-clock tips on west trips show a small negative signal.** Compared with the baseline:
-   * win probability is **−4.2 pts** (95% CI −7.7 to −0.7, p = 0.02);
-   * margin is **−0.6 pts** (CI −1.5 to +0.3, not significant);
-   * defensive rating is **+1.2** points allowed per 100 possessions (p = 0.04);
-   * 4th-quarter margin is **−0.3 points per game**.
+* **hoopsnightly.com/rest-and-travel**: a great presentation (flight map, animated counters, leader
+  cards, heat-coloured board), and the interactive page borrows its style. It is NBA only, and its
+  pages couldn't be fetched from the build environment, so none of its numbers are used.
+* **hoopsmenu.com/nba/travel**: good schedule metrics (miles, zones, B2B, 3-in-4, 4-in-6, 5-in-7,
+  rest edge, hardest stretches). The travel board here computes the WNBA versions. It is NBA only and
+  wasn't fetchable, so its metrics are known only from screenshots.
+* **NBA-Travel-Time-Performance-Impact (PDF)**: the regression-line-with-band chart is a nice format
+  and is reused for figure 08. The analysis itself is weak:
+  * it covers one season, about 20 road games per team;
+  * there are no controls for opponent or team strength;
+  * its "OffRtg" is per 100 field-goal attempts;
+  * its league-wide slope is flat.
 
-   West trips with a normal tip time are slightly *positive*, at +0.6 margin and +1.3 win pts.
-   The direct comparison, late minus normal, is **−1.2 margin / −5.5 win pts (p ≈ 0.1–0.2)**.
-   The direction fits your idea, but it is not significant at the usual 5% level.
-4. **Flying east looks harder in the first game after the flight.** Teams in the first game after a
-   2–3 zone eastward trip win **4.5 pts** less often (p = 0.01). On later games of the same stay the
-   effect is about zero. Each hour of modelled *eastward* body-clock lag costs **−1.35 points of
-   margin** (p = 0.03). For westward lag there is no effect. This direction matches the
-   circadian-science result that advancing the clock (going east) is harder than delaying it.
-5. **Early tips after flying east** (for example 1pm ET, which is 10am on a West Coast body clock)
-   point negative, at −1.1 margin. With only 222 games the confidence interval is wide.
-
-![tip](figures/03_body_clock_tip.png)
-![tip-win](figures/04_body_clock_tip_win.png)
-
-**Bottom line.** Effects are at most about 1 point of margin, or 4–5 points of win chance. They are
-noisy, and with several tests run, a p of about 0.02 is suggestive rather than proof. The clearest
-pattern is that **eastward travel hurts more than westward travel, mainly in the first game after
-arrival**. There are hints that **late body-clock tips on West Coast trips** cost a few points of win
-chance, mostly through defence and the 4th quarter.
+  Figure 10 shows that per-team lines like these are indistinguishable from noise.
+* **josedv82/airball**: an R package of NBA schedule metrics. It has no WNBA data, but its density
+  flags (B2B, 3-in-4, 4-in-5, 5-in-7) are the right definitions and are used here.
 
 ## Caveats
 
-* Schedule makers pick tip times for TV, so late West Coast tips are not random. The fixed effects
-  absorb team and opponent quality, but not every confounder.
-* Travel days are **inferred** from game dates. Team flight times and arrival days are not known.
-  Charter flights, which became league-wide in 2024, may have reduced travel effects since then.
-* Pre-2013 rows have no venue city, so the home team's city is used. Neutral-site games are kept with
-  their real venue where ESPN lists it.
+* Tip times are set for TV, so late West Coast tips aren't random. The fixed effects absorb team and
+  opponent quality, but not every confounder.
+* Travel days and flight times are **inferred** from game dates. Real departure and arrival times
+  aren't public.
+* Many comparisons were tested. Treat p ≈ 0.05 as a hint, and give more weight to patterns that repeat
+  across eras.
 
 ## Reproduce
 
 ```bash
 pip install -r requirements.txt
-python src/01_fetch.py     # downloads raw parquet to data/raw (not committed)
-python src/02_build.py     # -> data/processed/team_games.csv
-python src/03_analyze.py   # -> results/*.csv, results/summary.txt, figures/*.png
+python src/01_fetch.py       # raw parquet -> data/raw (not committed)
+python src/02_build.py       # -> data/processed/team_games.csv
+python src/03_analyze.py     # first-round models -> results/m*.csv, figures/01-04
+python src/04_deep_dive.py   # deep dive -> results/d*.csv, figures/05-14
+python src/05_web_export.py  # data files for the interactive page -> data/web/*.json
 ```
 
-## Prior work
-
-* <https://hoopsnightly.com/rest-and-travel>
-* <https://hoopsmenu.com/nba/travel>
-* [NBA travel-time performance impact (N. Wright)](https://github.com/nathanawright24/NBA-Travel-Time-Performance-Impact)
-* [airball, NBA travel and schedule metrics (J. Fernandez)](https://github.com/josedv82/airball)
+The interactive page itself is in `web/` (`index.html`, `app.js`, `basemap.js`).

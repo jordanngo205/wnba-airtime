@@ -1,0 +1,159 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.wa { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: grid; gap: var(--cds-gap-xl); }
+.wa h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; line-height: 1.15; }
+.wa h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.wa p { margin: 0; line-height: 1.5; }
+.wa-lede { font-size: var(--cds-font-size-body); color: var(--color-fg-muted); max-width: 62em; }
+.wa-take { font-size: var(--cds-font-size-heading); line-height: 1.45; max-width: 46em; }
+.wa-take b { font-variant-numeric: tabular-nums; }
+.wa-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); min-width: 0; align-content: start; }
+.wa-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.wa-note { font-size: var(--cds-font-size-body); line-height: 1.5; }
+.wa-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+.wa-btn { font: inherit; font-size: var(--cds-font-size-body); padding: 6px 14px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background-color: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+.wa-btn:hover { border-color: var(--color-fg-muted); }
+.wa-chart { position: relative; min-height: 220px; }
+.wa-map { position: relative; min-height: 360px; }
+.wa-map svg text, .wa-chart svg text { font-family: var(--font-anthropic-sans); }
+.wa-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 9px; font-size: var(--cds-font-size-caption); line-height: 1.45; white-space: nowrap; z-index: 5; }
+.wa-tip .wa-tip-dim { color: var(--cds-text-secondary); }
+.wa-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--cds-gap-sm); }
+.wa-stat { display: grid; gap: 2px; }
+.wa-stat .wa-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.wa-stat .wa-v { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.wa-now { font-size: var(--cds-font-size-body); min-height: 1.5em; font-variant-numeric: tabular-nums; }
+.wa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-lg); }
+.wa-tablewrap { overflow-x: auto; }
+.wa-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+.wa-table th { text-align: right; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); cursor: pointer; white-space: nowrap; }
+.wa-table th:first-child, .wa-table td:first-child { text-align: left; }
+.wa-table td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.wa-table th.wa-sorted { color: var(--color-fg); }
+.wa-bar { display: inline-block; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 8px; }
+.wa-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.wa-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.wa details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.wa details { font-size: var(--cds-font-size-body); line-height: 1.55; }
+.wa details ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; }
+.wa-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-sm); min-height: 84px; }
+.wa-tile { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: 2px; }
+.wa-tile-v { font-family: var(--font-anthropic-sans); font-weight: 700; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.wa-tile-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.wa-leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-sm); min-height: 96px; }
+.wa-leader { background: #0d1220; color: #f4f6fb; border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: 4px; }
+.wa-leader-h { font-size: var(--cds-font-size-caption); letter-spacing: 0.12em; color: #9aa6c4; }
+.wa-leader-v { font-weight: 700; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.wa-leader-k { font-size: var(--cds-font-size-caption); color: #c9d1e6; }
+.wa-bottom { border-left: 3px solid #f5a524; padding: var(--cds-pad-sm) var(--cds-pad-md); background: color-mix(in srgb, #f5a524 8%, transparent); border-radius: 0 var(--cds-radius) var(--cds-radius) 0; }
+.wa-pill { display: inline-block; font-size: var(--cds-font-size-caption); letter-spacing: 0.1em; font-weight: 700; color: #8a5a00; background: color-mix(in srgb, #f5a524 30%, transparent); padding: 1px 8px; border-radius: 999px; margin-right: 6px; }
+.wa-chart .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.wa-chart .domain, .wa-chart .tick line { stroke: var(--cds-chart-grid); }
+</style>
+
+<div class="wa">
+  <header id="intro" class="wa-card" style="background: transparent; border: none; padding: 0;">
+    <h1>WNBA Airtime: does flying across time zones change how teams play?</h1>
+    <p class="wa-take" id="takeaway">After a flight west, a late tip-off on the body clock (7pm in LA is 10pm in Toronto or New York) cost road teams <b data-draw="t-west-1016" data-source="eras" data-field="c" data-where="scen=Late body-clock tip on a West trip&amp;era=2010-16">—</b> points of win chance in 2010–16. Since 2017 that gap has been <b data-draw="t-west-1723" data-source="eras" data-field="c" data-where="scen=Late body-clock tip on a West trip&amp;era=2017-23">—</b>, and <b data-draw="t-west-2426" data-source="eras" data-field="c" data-where="scen=Late body-clock tip on a West trip&amp;era=2024-26 (charters)">—</b> in the charter-flight era.</p>
+    <p class="wa-lede">Built from ESPN box scores of every WNBA regular-season game since 2003. Every comparison below is "fair": each team is compared with itself in the same season, with opponent strength, home court and back-to-backs taken out.</p>
+  </header>
+
+  <section id="fly" class="wa-card" data-embeddable>
+    <h2>Fly a season</h2>
+    <p class="wa-sub">Pick a team and season, then press Play to follow every flight in schedule order. Lines show each trip between games, and the strip underneath shows every game. Hover a game for its tip-off time on the court's clock and on the team's home clock.</p>
+    <div class="wa-controls">
+      <select class="dash-select" data-draw="pick-team" aria-label="Team" data-source="legs"></select>
+      <select class="dash-select" data-draw="pick-season" aria-label="Season" data-source="legs"></select>
+      <button class="wa-btn" id="wa-play" type="button">▶ Play season</button>
+    </div>
+    <div class="wa-map" data-draw="map" data-source="legs travel_board"></div>
+  </section>
+
+  <section id="board" class="wa-card" data-embeddable>
+    <h2>Travel board</h2>
+    <p class="wa-sub">Every team's travel load for a season, like the NBA boards on hoopsmenu.com. Click a column to sort. Distances are flights between game cities, estimated from the schedule. Time-zone hours are the total number of zone changes. 3-in-4 counts games that were a team's third in four nights. Tired and rested count games where a team had fewer, or more, days of rest than its opponent.</p>
+    <div class="wa-controls">
+      <select class="dash-select" data-draw="pick-board-season" aria-label="Season for the travel board" data-source="travel_board"></select>
+    </div>
+    <div class="wa-tiles" id="board-tiles" data-draw="tiles" data-source="league"></div>
+    <div class="wa-leaders" id="board-leaders" data-draw="leaders" data-source="travel_board"></div>
+    <p class="wa-bottom" id="board-bottom"><span class="wa-pill">BOTTOM LINE</span> <span data-draw="bottom-line">—</span></p>
+    <div class="wa-tablewrap">
+      <table class="wa-table" data-source="travel_board" data-row-key="season,team">
+        <thead><tr>
+          <th data-field="team" data-sort="team">Team</th>
+          <th data-field="games" data-sort="games">Games</th>
+          <th data-field="km" data-sort="km">Km flown</th>
+          <th data-field="km_per_game" data-sort="km_per_game">Km / game</th>
+          <th data-field="tz_hours" data-sort="tz_hours">Zone hours</th>
+          <th data-field="b2b" data-sort="b2b">Back-to-backs</th>
+          <th data-field="g3in4" data-sort="g3in4">3-in-4</th>
+          <th data-field="long_trip_games" data-sort="long_trip_games">Longest road trip (games)</th>
+          <th data-field="long_trip_km" data-sort="long_trip_km">Longest trip km</th>
+          <th data-field="tired" data-sort="tired">Tired</th>
+          <th data-field="rested" data-sort="rested">Rested</th>
+          <th data-field="win_pct" data-sort="win_pct">Win %</th>
+        </tr></thead>
+        <tbody data-draw="board"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="wa-grid">
+    <section id="f-era" class="wa-card" data-embeddable>
+      <h2>1. The jet-lag penalty was real, and it faded around 2017</h2>
+      <p class="wa-sub">Change in road win chance, in percentage points, compared with a normal road game. Black lines show the 95% confidence range: where a line crosses zero, the effect could be chance. The drop came before full-time charter flights (2024), so charters aren't the main explanation.</p>
+      <div class="wa-legend"><span><span class="wa-sw" data-draw="sw-era-0"></span>Late body-clock tip after flying west</span><span><span class="wa-sw" data-draw="sw-era-1"></span>First game after flying 2–3 zones east</span></div>
+      <div class="wa-chart" data-draw="era" data-source="eras" role="img" aria-label="Change in road win chance by era for two jet-lag situations"></div>
+    </section>
+
+    <section id="f-clock" class="wa-card" data-embeddable>
+      <h2>2. What time is it back home at tip-off?</h2>
+      <p class="wa-sub">Road teams' win chance (fair comparison) by tip-off time on their home clock, all seasons. Late tips happen almost only on West Coast trips, and early tips only on East Coast trips.</p>
+      <div class="wa-chart" data-draw="clock" data-source="clock" role="img" aria-label="Road win chance by tip-off time on the visitors' home clock"></div>
+    </section>
+
+    <section id="f-zones" class="wa-card" data-embeddable>
+      <h2>3. The raw numbers mislead</h2>
+      <p class="wa-sub">Grey bars show raw road win rates. Blue bars show the fair comparison. East-based teams look awful on West Coast trips, but that's mostly because Western teams were stronger for 20 years. Compared with themselves, teams play about the same in every time zone.</p>
+      <div class="wa-legend"><span><span class="wa-sw" style="background: var(--cds-chart-muted)"></span>As recorded</span><span><span class="wa-sw" data-draw="sw-zones"></span>Fair comparison</span></div>
+      <div class="wa-chart" data-draw="zones" data-source="zones" role="img" aria-label="Road win rate by time zones from home, raw and fair"></div>
+    </section>
+
+    <section id="f-players" class="wa-card" data-embeddable>
+      <h2>4. Players don't shoot worse after travel</h2>
+      <p class="wa-sub">Each player is compared with her own road shooting that season. Free throws have no defender, so they're the cleanest fatigue test. Every range includes zero, so whatever travel costs, it isn't showing up as missed shots.</p>
+      <div class="wa-controls">
+        <select class="dash-select" data-draw="pick-stat" aria-label="Shooting stat" data-source="players"></select>
+      </div>
+      <div class="wa-chart" data-draw="players" data-source="players" role="img" aria-label="Player shooting compared with own average, by travel situation"></div>
+    </section>
+
+    <section id="f-teams" class="wa-card" data-embeddable>
+      <h2>5. No team is reliably "hurt" by distance</h2>
+      <p class="wa-sub">Change in net rating (points per 100 possessions vs the team's usual road level) per 1,000 km flown, using every road game in each franchise's history. One-season, one-team charts like the NBA paper's swing about as much as random shuffles do.</p>
+      <div class="wa-chart" data-draw="teams" data-source="team_slopes" role="img" aria-label="Effect of distance flown on each franchise's net rating"></div>
+    </section>
+
+    <section id="f-home" class="wa-card" data-embeddable>
+      <h2>6. Home-court advantage keeps shrinking</h2>
+      <p class="wa-sub">Home teams' regular-season win rate by season. It fell by about the same amount whether the visitor flew across the country or drove from next door, so travel isn't the cause.</p>
+      <div class="wa-chart" data-draw="home" data-source="home_court" role="img" aria-label="Home team win rate by season"></div>
+    </section>
+  </div>
+
+  <details id="method">
+    <summary>How this was measured</summary>
+    <ul>
+      <li>Data: ESPN schedules and team and player box scores (sportsdataverse), regular seasons 2003–2026. The 2020 bubble and All-Star games are left out.</li>
+      <li>Tip times are converted from UTC to each arena's local time and to the visiting team's home clock. Phoenix (no daylight saving) and Toronto/Vancouver are handled.</li>
+      <li>Performance: win, point margin, net / offensive / defensive rating per 100 possessions, eFG%, 3P%, FT%, turnovers, quarter-by-quarter margins, and player shooting against each player's own average.</li>
+      <li>Model: least squares with team-season and opponent-season fixed effects, plus home court and back-to-backs. Standard errors are clustered by game.</li>
+      <li>Flights are great-circle distances between game cities. Real routes and travel days aren't public, so these are estimates.</li>
+      <li>Code: github.com/jordanngo205/wnba-airtime (src/02_build.py to src/05_web_export.py).</li>
+    </ul>
+  </details>
+</div>
+<script src="basemap.js"></script>
+<script src="app.js"></script>

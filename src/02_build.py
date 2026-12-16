@@ -111,7 +111,8 @@ def build():
 
     for side in ("home", "away"):
         ls = [scores(x) for x in sch[f"{side}_linescores"].values]
-        g[f"{side}_q4"] = [x[3] if len(x) >= 4 else np.nan for x in ls]
+        for q in range(4):
+            g[f"{side}_q{q + 1}"] = [x[q] if len(x) >= 4 else np.nan for x in ls]
         g[f"{side}_h1"] = [x[0] + x[1] if len(x) >= 4 else (x[0] if len(x) >= 2 else np.nan) for x in ls]
 
     box = tb.rename(columns={"team_home_away": "ha"})
@@ -148,7 +149,7 @@ def build():
     d["tov_pct"] = 100 * d.tov / d.poss_own
     d["orb_pct"] = 100 * d.offensive_rebounds / (d.offensive_rebounds + d.opp_drb)
     d["pace"] = d.poss
-    for k in ("q4", "h1"):
+    for k in ("q1", "q2", "q3", "q4", "h1"):
         d[f"{k}_margin"] = np.where(d.is_home == 1, d[f"home_{k}"] - d[f"away_{k}"], d[f"away_{k}"] - d[f"home_{k}"])
     d["h2_margin"] = d.margin - d.h1_margin  # includes OT
 
@@ -192,7 +193,7 @@ def build():
             "venue_city", "team_city", "local_tip", "home_clock_tip", "body_tip", "tz_vs_home", "body_lag",
             "tz_from_prev", "km_from_prev", "rest_days", "b2b", "new_zone", "tip_ok", "game_no",
             "team_score", "opponent_team_score", "margin", "win", "ortg", "drtg", "net_rtg", "efg", "fg3_pct",
-            "ft_pct", "tov_pct", "orb_pct", "fouls", "pace", "q4_margin", "h1_margin", "h2_margin"]
+            "ft_pct", "tov_pct", "orb_pct", "fouls", "pace", "q1_margin", "q2_margin", "q3_margin", "q4_margin", "h1_margin", "h2_margin"]
     out = d[keep].copy()
     fl = out.select_dtypes("float").columns
     out[fl] = out[fl].round(3)

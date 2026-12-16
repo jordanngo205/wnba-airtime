@@ -1,0 +1,51 @@
+scenario,stat,est,lo,hi,player_games,games
+"Normal road game
+(same/next zone)",FG%,0.017,-0.183,0.255,20689,2899
+"Normal road game
+(same/next zone)",3P%,0.207,-0.251,0.657,20689,2899
+"Normal road game
+(same/next zone)",FT%,0.196,-0.223,0.514,20689,2899
+"Normal road game
+(same/next zone)",Points,-0.005,-0.495,0.447,20689,2899
+"Normal road game
+(same/next zone)",Turnovers,0.455,-0.662,1.458,20689,2899
+"West trip,
+late body clock",FG%,-0.183,-0.584,0.364,5618,781
+"West trip,
+late body clock",3P%,0.256,-0.73,1.013,5618,781
+"West trip,
+late body clock",FT%,0.189,-0.541,0.908,5618,781
+"West trip,
+late body clock",Points,0.087,-1.202,1.395,5618,781
+"West trip,
+late body clock",Turnovers,-0.982,-2.655,0.746,5618,781
+"East trip,
+early body clock",FG%,-0.527,-1.436,0.36,1588,220
+"East trip,
+early body clock",3P%,-0.363,-1.756,0.979,1588,220
+"East trip,
+early body clock",FT%,0.511,-0.692,1.872,1588,220
+"East trip,
+early body clock",Points,0.308,-1.635,2.291,1588,220
+"East trip,
+early body clock",Turnovers,0.852,-3.834,5.196,1588,220
+"First game after
+flying 2-3 zones east",FG%,0.356,-0.199,0.853,4895,686
+"First game after
+flying 2-3 zones east",3P%,0.435,-0.542,1.306,4895,686
+"First game after
+flying 2-3 zones east",FT%,0.008,-0.735,0.745,4895,686
+"First game after
+flying 2-3 zones east",Points,0.491,-0.698,1.591,4895,686
+"First game after
+flying 2-3 zones east",Turnovers,0.819,-1.412,2.794,4895,686
+"Back-to-back
+on the road",FG%,0.098,-0.448,0.699,3238,462
+"Back-to-back
+on the road",3P%,0.088,-1.298,1.167,3238,462
+"Back-to-back
+on the road",FT%,0.025,-0.857,0.941,3238,462
+"Back-to-back
+on the road",Points,0.662,-0.657,2.053,3238,462
+"Back-to-back
+on the road",Turnovers,0.75,-2.324,2.856,3238,462
