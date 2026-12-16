@@ -13,14 +13,15 @@
   // ---------- derived values (shown on the page, so declared as calcs) ----------
   dash.calc('league', {
     title: 'League travel totals by season',
-    description: 'Sums of the travel board per season: total km, km per team, laps of the Earth (40,075 km) and back-to-backs.',
+    description: 'Sums of the travel board per season: total km, km per team, laps of the Earth (40,075 km), back-to-backs and back-to-backs per team.',
     inputs: ['travel_board'],
     fn: (board) => {
       const by = d3.group(board, (r) => +r.season);
       return Array.from(by, ([season, rs]) => {
         const total = d3.sum(rs, (r) => +r.km);
         return { season, total_km: total, teams: rs.length, km_per_team: Math.round(total / rs.length),
-                 earth_laps: Math.round((total / 40075) * 10) / 10, b2b: d3.sum(rs, (r) => +r.b2b) };
+                 earth_laps: Math.round((total / 40075) * 10) / 10, b2b: d3.sum(rs, (r) => +r.b2b),
+                 b2b_per_team: Math.round((d3.sum(rs, (r) => +r.b2b) / rs.length) * 10) / 10 };
       }).sort((a, b) => a.season - b.season);
     },
   });
@@ -60,6 +61,14 @@
     return node;
   }
   function h(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  // a short code for each team, from the cities in the flight legs (older franchises get their first letters)
+  function teamCode(team) {
+    const legs = get('legs'); const r = legs && legs.find((x) => x.team === team && x.home_code);
+    if (r) return r.home_code;
+    const w = team.split(' ');
+    return (w.length > 1 ? w.map((x) => x[0]).join('') : team.slice(0, 3)).toUpperCase();
+  }
+  function codeBadge(team, small) { return h('span', `wa-code${small ? ' sm' : ''}`, teamCode(team)); }
   function tip(el) {
     const t = h('div', 'wa-tip'); t.hidden = true; el.appendChild(t);
     return {
@@ -98,12 +107,7 @@
   const eraVal = (era, scen = LATE) => { const r = get('eras'); const v = r && r.find((x) => x.scen === scen && x.era === era); return v ? +v.c : null; };
   dash.draw('hero-then', (el) => { const v = eraVal('2010-16'); if (v == null) { el.textContent = '—'; return; } countUp(el, v, sgn); });
   dash.draw('hero-now', (el) => { const v = eraVal('2024-26 (charters)'); if (v == null) { el.textContent = '—'; return; } countUp(el, v, sgn); });
-  dash.draw('hero-km', (el) => {
-    const L = get('league'); if (!L) { el.textContent = '—'; return; }
-    const row = L[L.length - 1]; mark(el, 'league', 'total_km', { season: row.season });
-    countUp(el, row.total_km, (v) => fmt(Math.round(v)), 1600);
-  });
-  dash.draw('hero-km-k', (el) => { const L = get('league'); el.textContent = `km flown by the league in ${L ? L[L.length - 1].season : 'the latest season'}, about ${L ? Math.round(L[L.length - 1].earth_laps) : '—'} times around the Earth`; });
+  dash.draw('hero-kick', (el) => { const L = get('league'); const yr = WA.boardSeason || (L && L.length ? L[L.length - 1].season : ''); el.textContent = `WNBA · ${yr} regular season · every game since 2003`; });
 
   // ---------- pickers ----------
   function chips(el, items, current, onPick) {
@@ -139,7 +143,7 @@
     if (!WA.boardSeason) WA.boardSeason = seasons[0];
     sel.replaceChildren(...seasons.map((s) => new Option(`${s} season`, String(s))));
     sel.value = String(WA.boardSeason);
-    sel.onchange = () => { WA.boardSeason = +sel.value; for (const n of ['board', 'tiles', 'leaders', 'bottom-line']) dash.draw(n); };
+    sel.onchange = () => { WA.boardSeason = +sel.value; for (const n of ['board', 'tiles', 'leaders', 'bottom-line', 'hero-kick', 'board-title', 'board-avg']) dash.draw(n); };
   });
   dash.draw('pick-stat', (el) => {
     const p = get('players'); if (!p) { el.replaceChildren(); return; }
@@ -155,7 +159,7 @@
     let nx = -dy / len, ny = dx / len; if (ny > 0) { nx = -nx; ny = -ny; } // bow upward, like a flight arc
     return `M${p0[0]},${p0[1]}Q${mx + nx * k},${my + ny * k} ${p1[0]},${p1[1]}`;
   }
-  const ARC = 'rgba(127,184,255,0.30)', ARC_DONE = 'rgba(127,184,255,0.62)';
+  const ARC = 'rgba(226,230,240,0.30)', ARC_DONE = 'rgba(226,230,240,0.58)';
 
   dash.draw('map', {
     mount(el) {
@@ -179,36 +183,21 @@
       const W = Math.max(300, el.clientWidth);
       const box = d3.select(el).append('div').attr('class', 'wa-mapbox');
 
-      // header
+      // header: code badge, team, rank line, big km
       const head = box.append('div').attr('class', 'wa-maphead');
-      const left = head.append('div');
-      left.append('div').attr('class', 'wa-team').text(WA.team.toUpperCase());
-      const rank = left.append('div').attr('class', 'wa-rank');
-      rank.append('span').text(`${WA.season} SEASON ROUTE`);
+      const left = head.append('div').attr('class', 'wa-mapteam');
+      left.node().append(codeBadge(WA.team));
+      const tl = left.append('div');
+      tl.append('div').attr('class', 'wa-team').text(WA.team);
+      const rank = tl.append('div').attr('class', 'wa-mono').style('margin-top', '5px');
+      rank.append('span').text(`${WA.season} season route · No. `);
       const rk = ranks && ranks.find((r) => r.team === WA.team && +r.season === WA.season);
-      if (rk) {
-        const badge = rank.append('span').attr('class', 'wa-badge');
-        badge.append('span').text('NO. ');
-        mark(badge.append('span').text(rk.km_rank).node(), 'ranks', 'km_rank', where);
-        badge.append('span').text(` OF ${rk.teams} IN KM`);
-      }
+      mark(rank.append('span').text(rk ? rk.km_rank : '—').node(), 'ranks', 'km_rank', where);
+      rank.append('span').text(` of ${rk ? rk.teams : '—'} in km`);
       const right = head.append('div').attr('class', 'wa-big');
       const kmEl = right.append('div').attr('class', 'wa-bignum').text(brow ? fmt(brow.km) : '—').node();
       if (brow) mark(kmEl, 'travel_board', 'km', where);
-      right.append('div').attr('class', 'wa-bigunit').text('KM FLOWN');
-
-      const minis = box.append('div').attr('class', 'wa-minis');
-      const mini = (label) => { const m = minis.append('div').attr('class', 'wa-mini'); const v = m.append('div').attr('class', 'wa-mini-v'); m.append('div').attr('class', 'wa-mini-k').text(label); return v; };
-      const gNum = mini('Games').text(brow ? brow.games : legs.length).node(); if (brow) mark(gNum, 'travel_board', 'games', where);
-      const recV = mini('Record');
-      const wEl = recV.append('span').text(rec ? rec.wins : '—').node(); recV.append('span').text('–'); const lEl = recV.append('span').text(rec ? rec.losses : '—').node();
-      if (rec) { mark(wEl, 'records', 'wins', where); mark(lEl, 'records', 'losses', where); }
-      const zNum = mini('Zone hours').text(brow ? f1(brow.tz_hours) : '—').node(); if (brow) mark(zNum, 'travel_board', 'tz_hours', where);
-      const tV = mini('Longest road trip'); const tNum = tV.append('span').text(brow ? brow.long_trip_games : '—').node(); tV.append('span').text(' games').style('font-size', '13px').style('color', C.ink3);
-      if (brow) mark(tNum, 'travel_board', 'long_trip_games', where);
-      const ticker = box.append('div').attr('class', 'wa-ticker');
-      const say = (parts) => { ticker.selectAll('*').remove(); ticker.text(''); for (const [t, bold] of parts) ticker.append(bold ? 'b' : 'span').text(t); };
-      say([['Press ', false], ['▶ FLY THE SEASON', true], [' to watch it game by game.', false]]);
+      right.append('div').attr('class', 'wa-mono').text('km flown');
 
       // map
       const allPts = []; for (const r of legsAll) { allPts.push([+r.flon, +r.flat], [+r.tlon, +r.tlat]); }
@@ -220,20 +209,20 @@
       const H = Math.round(Math.min(Hmax, Math.max(220, bb[1][1] - bb[0][1] + 60)));
       const proj = d3.geoConicConformal().parallels([30, 46]).rotate([96, 0]).fitExtent([[30, 26], [mw - 30, H - 22]], mp);
       const svg = box.append('svg').attr('width', mw).attr('height', H).attr('viewBox', `0 0 ${mw} ${H}`).attr('role', 'img')
-        .attr('aria-label', `Flight map of ${WA.team}'s ${WA.season} season`).style('display', 'block').style('margin-top', '6px');
+        .attr('aria-label', `Flight map of ${WA.team}'s ${WA.season} season`).attr('class', 'wa-mapsvg').style('display', 'block').style('margin-top', '4px');
       const defs = svg.append('defs');
       const glow = defs.append('filter').attr('id', 'wa-glow').attr('x', '-50%').attr('y', '-50%').attr('width', '200%').attr('height', '200%');
       glow.append('feGaussianBlur').attr('stdDeviation', 2.4).attr('result', 'b');
       const fm = glow.append('feMerge'); fm.append('feMergeNode').attr('in', 'b'); fm.append('feMergeNode').attr('in', 'SourceGraphic');
       const ring = (pts) => 'M' + pts.map((p) => proj(p).map((v) => v.toFixed(1)).join(',')).join('L');
       const bm = window.WNBA_BASEMAP || { land: [], lines: [] };
-      svg.append('g').selectAll('path').data(bm.land).join('path').attr('d', (r) => ring(r) + 'Z').attr('fill', '#0f1830').attr('stroke', '#1d2947').attr('stroke-width', 0.8);
-      svg.append('g').selectAll('path').data(bm.lines).join('path').attr('d', ring).attr('fill', 'none').attr('stroke', '#1a2440').attr('stroke-width', 0.7);
+      svg.append('g').selectAll('path').data(bm.land).join('path').attr('d', (r) => ring(r) + 'Z').attr('fill', 'rgba(255,255,255,0.035)').attr('stroke', 'rgba(255,255,255,0.10)').attr('stroke-width', 0.8);
+      svg.append('g').selectAll('path').data(bm.lines).join('path').attr('d', ring).attr('fill', 'none').attr('stroke', 'rgba(255,255,255,0.06)').attr('stroke-width', 0.7);
       const P = (lon, lat) => proj([+lon, +lat]);
       const flights = legs.filter((r) => +r.km > 0);
-      const arcG = svg.append('g').attr('fill', 'none').attr('filter', 'url(#wa-glow)');
+      const arcG = svg.append('g').attr('fill', 'none');
       const arcs = arcG.selectAll('path').data(flights).join('path').attr('d', (r) => curve(P(r.flon, r.flat), P(r.tlon, r.tlat)))
-        .attr('stroke', ARC).attr('stroke-width', 1.3).attr('stroke-linecap', 'round');
+        .attr('stroke', ARC).attr('stroke-width', 1.1).attr('stroke-linecap', 'round');
       const active = svg.append('path').attr('fill', 'none').attr('stroke', C.hot).attr('stroke-width', 2.4).attr('stroke-linecap', 'round').attr('filter', 'url(#wa-glow)').style('display', 'none');
 
       const cities = new Map(); // one dot per city code (a team that moved arenas keeps one code)
@@ -244,16 +233,33 @@
       const isHome = (c) => c.code === home;
       const cg = svg.append('g');
       const hc = cityData.find(isHome);
-      if (hc) cg.append('circle').attr('class', 'wa-pulse').attr('cx', hc.xy[0]).attr('cy', hc.xy[1]).attr('r', 6).attr('fill', 'none').attr('stroke', C.hot).attr('stroke-width', 1.5);
+      if (hc) {
+        cg.append('circle').attr('class', 'wa-pulse').attr('cx', hc.xy[0]).attr('cy', hc.xy[1]).attr('r', 7).attr('fill', 'none').attr('stroke', C.hot).attr('stroke-width', 1.2);
+        cg.append('circle').attr('cx', hc.xy[0]).attr('cy', hc.xy[1]).attr('r', 8).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 1.5);
+      }
       const dots = cg.selectAll('circle.wa-city').data(cityData).join('circle').attr('class', 'wa-city').attr('cx', (c) => c.xy[0]).attr('cy', (c) => c.xy[1])
-        .attr('r', (c) => (isHome(c) ? 5.5 : 3)).attr('fill', (c) => (isHome(c) ? C.hot : '#dfe7f7'));
+        .attr('r', (c) => (isHome(c) ? 4.5 : 2.6)).attr('fill', '#e8ebf2');
       const labels = cg.selectAll('text').data(cityData).join('text').attr('x', (c) => c.xy[0] + 7).attr('y', (c) => c.xy[1] - 7)
-        .text((c) => c.code).attr('fill', (c) => (isHome(c) ? C.hot : C.ink3))
-        .style('font-size', W < 560 ? '9px' : '10.5px').style('letter-spacing', '0.1em').style('font-weight', 700);
+        .attr('x', (c) => c.xy[0] + (isHome(c) ? 0 : 6)).attr('y', (c) => c.xy[1] - (isHome(c) ? 13 : 6)).attr('text-anchor', (c) => (isHome(c) ? 'middle' : 'start'))
+        .text((c) => c.code).attr('fill', (c) => (isHome(c) ? '#fff' : 'rgba(244,245,248,0.6)'))
+        .style('font-size', (c) => (isHome(c) ? '11px' : W < 560 ? '8.5px' : '9.5px')).style('letter-spacing', '0.06em').style('font-weight', 700);
       const fx = svg.append('g');
       const plane = svg.append('g').style('display', 'none');
       plane.append('circle').attr('r', 14).attr('fill', C.hot).attr('opacity', 0.16);
       const planeBody = plane.append('path').attr('d', PLANE).attr('fill', '#fff').attr('filter', 'url(#wa-glow)');
+
+      const minis = box.append('div').attr('class', 'wa-minis');
+      const mini = (label) => { const m = minis.append('div').attr('class', 'wa-mini'); const v = m.append('div').attr('class', 'wa-mini-v'); m.append('div').attr('class', 'wa-mono').text(label); return v; };
+      const gNum = mini('games').text(brow ? brow.games : legs.length).node(); if (brow) mark(gNum, 'travel_board', 'games', where);
+      const recV = mini('record');
+      const wEl = recV.append('span').text(rec ? rec.wins : '—').node(); recV.append('span').text('–'); const lEl = recV.append('span').text(rec ? rec.losses : '—').node();
+      if (rec) { mark(wEl, 'records', 'wins', where); mark(lEl, 'records', 'losses', where); }
+      const zNum = mini('zone hours').text(brow ? f1(brow.tz_hours) : '—').node(); if (brow) mark(zNum, 'travel_board', 'tz_hours', where);
+      const tV = mini('longest road trip'); const tNum = tV.append('span').text(brow ? brow.long_trip_games : '—').node(); 
+      if (brow) mark(tNum, 'travel_board', 'long_trip_games', where);
+      const ticker = box.append('div').attr('class', 'wa-ticker');
+      const say = (parts) => { ticker.selectAll('*').remove(); ticker.text(''); for (const [t, bold] of parts) ticker.append(bold ? 'b' : 'span').text(t); };
+      say([['Press ', false], ['▶ FLY THE SEASON', true], [' to watch it game by game.', false]]);
 
       // game strip
       const strip = box.append('div').attr('class', 'wa-strip');
@@ -265,7 +271,7 @@
         .attr('fill', (r) => (+r.win ? C.teal : 'rgba(255,93,108,0.14)')).attr('stroke', (r) => (+r.win ? 'none' : 'rgba(255,93,108,0.6)'));
       cellG.filter((r) => +r.tip_home >= 20.75 || +r.tip_home < 14).append('circle').attr('cx', cell / 2).attr('cy', -5).attr('r', 2.4)
         .attr('fill', (r) => (+r.tip_home >= 20.75 ? C.hot : '#7fb8ff'));
-      const lg = box.append('div').attr('class', 'wa-maplegend');
+      const lg = box.append('div').attr('class', 'wa-maplegend wa-mono');
       const li = (color, text, round, outline) => { const s = lg.append('span'); s.append('i').style('background', color).style('border-radius', round ? '50%' : '2px').style('border', outline || 'none'); s.append('span').text(text); };
       li(C.teal, 'Win'); li('rgba(255,93,108,0.14)', 'Loss', false, '1px solid rgba(255,93,108,0.6)');
       li(C.hot, 'Tip 8:45pm or later on the home clock', true); li('#7fb8ff', 'Tip before 2pm on the home clock', true);
@@ -289,7 +295,7 @@
       const starts = []; let acc = 0; for (const d of durs) { starts.push(acc); acc += d; }
       const total = acc;
       const pathEls = new Map(); arcs.each(function (r) { pathEls.set(r.g, this); });
-      arcs.attr('stroke', 'rgba(127,184,255,0.06)');
+      arcs.attr('stroke', 'rgba(226,230,240,0.06)');
       cells.attr('opacity', 0.18);
       plane.style('display', null); active.style('display', null);
       let kmDone = 0, tzDone = 0, wins = 0, last = -1;
@@ -311,7 +317,7 @@
           }
           last = i;
           cells.attr('opacity', (x, k) => (k < i ? 1 : k === i ? 0.6 : 0.18)).attr('stroke', (x, k) => (k === i ? C.hot : +x.win ? 'none' : 'rgba(255,93,108,0.6)')).attr('stroke-width', (x, k) => (k === i ? 2 : 1));
-          labels.attr('fill', (c) => (c.code === r.to_code ? '#fff' : isHome(c) ? C.hot : C.ink3));
+          labels.attr('fill', (c) => (c.code === r.to_code ? C.hot : isHome(c) ? '#fff' : 'rgba(244,245,248,0.6)'));
           say([[`GAME ${r.g}`, true], [` · ${fmtDate(new Date(r.date + 'T00:00:00Z'))} · ${r.ha === 'home' ? 'vs' : 'at'} ${r.opp} · ${res(r)} · tip ${clock(+r.tip_local)} local, `, false], [`${clock(+r.tip_home)} back home`, true]]);
           gNum.textContent = `${i + 1}/${legs.length}`;
           wEl.textContent = wins; lEl.textContent = i - wins;
@@ -336,7 +342,7 @@
           kmEl.textContent = fmt(kmTotal);
           if (brow) { zNum.textContent = f1(brow.tz_hours); gNum.textContent = brow.games; }
           if (rec) { wEl.textContent = rec.wins; lEl.textContent = rec.losses; }
-          labels.attr('fill', (c) => (isHome(c) ? C.hot : C.ink3));
+          labels.attr('fill', (c) => (isHome(c) ? '#fff' : 'rgba(244,245,248,0.6)'));
           say([['SEASON COMPLETE', true], [` · ${fmt(kmTotal)} km in the air${rec ? ` · ${rec.wins}–${rec.losses}` : ''}. Pick another team to fly it.`, false]]);
         }
       });
@@ -350,8 +356,8 @@
     const L = get('league'); if (!L) { placeholder(el, 'travel_board'); return; }
     const row = L.find((r) => +r.season === WA.boardSeason) || L[L.length - 1];
     el.replaceChildren();
-    const items = [['total_km', 'KM flown, league-wide', (v) => fmt(Math.round(v))], ['earth_laps', 'Times around the Earth', f1],
-      ['km_per_team', 'KM per team', (v) => fmt(Math.round(v))], ['b2b', 'Back-to-backs', (v) => fmt(Math.round(v))]];
+    const items = [['total_km', 'air km, league-wide', (v) => fmt(Math.round(v))], ['earth_laps', 'times around the Earth', f1],
+      ['km_per_team', 'km per team', (v) => fmt(Math.round(v))], ['b2b', 'back-to-backs', (v) => fmt(Math.round(v))]];
     for (const [field, lab, f] of items) {
       const c = h('div', 'wa-tile'); const v = h('div', 'wa-tile-v'); mark(v, 'league', field, { season: row.season });
       c.append(v, h('div', 'wa-tile-k', lab)); el.append(c); countUp(v, +row[field], f);
@@ -367,11 +373,11 @@
     const B = get('travel_board'); if (!B) { placeholder(el, 'travel_board'); return; }
     const b = B.filter((r) => +r.season === WA.boardSeason);
     el.replaceChildren();
-    for (const [field, title, unit] of [['km', 'Most km', 'kilometres flown'], ['b2b', 'Most back-to-backs', 'games on zero days of rest'], ['tired', 'Most often tired', 'games on less rest than the opponent'], ['long_trip_games', 'Longest road trip', 'road games in a row']]) {
+    for (const [field, title, unit] of [['km', 'Most km', 'km'], ['b2b', 'Most back-to-backs', 'back-to-backs'], ['tired', 'Most often tired', 'games on less rest'], ['long_trip_games', 'Longest road trip', 'games in a row']]) {
       const { row, ties } = leader(b, field); if (!row) continue;
       const c = h('div', 'wa-leader'); const v = h('div', 'wa-leader-v');
       mark(v, 'travel_board', field, { season: row.season, team: row.team });
-      c.append(h('div', 'wa-leader-h', title), v, h('div', 'wa-leader-t', `${row.team}${ties > 0 ? ` +${ties} tied` : ''}`), h('div', 'wa-leader-k', unit));
+      c.append(h('div', 'wa-mono', title), codeBadge(row.team), v, h('div', 'wa-leader-k', `${row.team}${ties > 0 ? ` + ${ties} tied` : ''} · ${unit}`));
       el.append(c); countUp(v, +row[field], (x) => fmt(Math.round(x)));
     }
   });
@@ -387,6 +393,14 @@
     s(`${tired.row.team}${tired.ties > 0 ? ` (+${tired.ties} tied)` : ''} played the most games on less rest than the opponent (`); n(tired.row, 'tired', tired.row.tired); s('). Rest edges barely move results, though: about ±0.4 points a game.');
   });
 
+  dash.draw('board-title', (el) => { const B = get('travel_board'); const n = B ? B.filter((r) => +r.season === WA.boardSeason).length : null; el.textContent = n ? `All ${n} teams` : 'All teams'; });
+  dash.draw('board-avg', (el) => {
+    const L = get('league'); el.replaceChildren(); if (!L) return;
+    const row = L.find((r) => +r.season === WA.boardSeason); if (!row) return;
+    const a = h('span', '', fmt(row.km_per_team)); mark(a, 'league', 'km_per_team', { season: row.season });
+    const b = h('span', '', f1(row.b2b_per_team)); mark(b, 'league', 'b2b_per_team', { season: row.season });
+    el.append('League average ', a, ' km · ', b, ' back-to-backs');
+  });
   dash.draw('board', (tbody) => {
     const B = get('travel_board');
     if (!B) { tbody.replaceChildren(); return; }
@@ -394,22 +408,23 @@
     const k = WA.sort;
     if (k === 'team') b.sort((x, y) => (WA.dir > 0 ? d3.ascending(x.team, y.team) : d3.descending(x.team, y.team)));
     else b.sort((x, y) => (WA.dir < 0 ? +y[k] - +x[k] : +x[k] - +y[k]));
-    const cols = ['games', 'km', 'km_per_game', 'tz_hours', 'b2b', 'g3in4', 'long_trip_games', 'long_trip_km', 'tired', 'rested', 'win_pct'];
-    const heat = { tz_hours: C.blue, b2b: C.orange, g3in4: C.orange, long_trip_games: C.teal, long_trip_km: C.teal, tired: C.orange, rested: C.teal };
+    const cols = ['km', 'tz_hours', 'b2b', 'g3in4', 'long_trip_games', 'tired', 'rested', 'win_pct'];
+    const heat = { tz_hours: '#3d8ef0', b2b: '#f5a524', g3in4: '#f5a524', long_trip_games: '#8b6cf0', tired: '#e5484d', rested: '#2fa86b' };
     const ext = Object.fromEntries(cols.map((c) => [c, d3.extent(b, (r) => +r[c])]));
     const maxKm = ext.km[1] || 1;
     tbody.replaceChildren(...b.map((r, i) => {
-      const tr = h('tr'); tr.setAttribute('data-key', `${encodeURIComponent(r.season)},${encodeURIComponent(r.team)}`);
-      const td0 = h('td'); td0.append(h('span', 'wa-rk', String(i + 1)), document.createTextNode(r.team)); tr.append(td0);
+      const tr = h('tr', i === 0 ? 'wa-top' : ''); tr.setAttribute('data-key', `${encodeURIComponent(r.season)},${encodeURIComponent(r.team)}`);
+      const td0 = h('td'); const tc = h('div', 'wa-teamcell'); tc.append(h('span', 'wa-rk', String(i + 1)), codeBadge(r.team, true), document.createTextNode(r.team)); td0.append(tc); tr.append(td0);
       for (const c of cols) {
         const td = h('td');
         if (c === 'km') {
-          const bar = h('span', 'wa-bar'); bar.style.width = `${Math.round(80 * (+r.km / maxKm))}px`;
-          td.append(bar, document.createTextNode(fmt(+r.km)));
-        } else td.textContent = c === 'tz_hours' || c === 'win_pct' ? f1(+r[c]) : fmt(+r[c]);
+          td.className = 'wa-kmcell';
+          const box = h('div', 'wa-km'); const track = h('div', 'wa-kmtrack'); const bar = h('div', 'wa-kmbar'); bar.style.width = `${Math.round(100 * (+r.km / maxKm))}%`;
+          track.append(bar); box.append(h('span', '', fmt(+r.km)), track); td.append(box);
+        } else td.textContent = c === 'tz_hours' ? fmt(Math.round(+r[c])) : c === 'win_pct' ? f1(+r[c]) : fmt(+r[c]);
         if (c in heat) {
           const [lo, hi] = ext[c]; const t = hi > lo ? (+r[c] - lo) / (hi - lo) : 0;
-          td.style.backgroundColor = `color-mix(in srgb, ${heat[c]} ${Math.round(4 + 46 * t)}%, transparent)`;
+          td.style.backgroundColor = `color-mix(in srgb, ${heat[c]} ${Math.round(3 + 52 * t * t)}%, rgba(255,255,255,0.035))`;
         }
         tr.append(td);
       }
@@ -669,7 +684,7 @@
     if (th.dataset.sort === WA.sort) th.classList.add('wa-sorted');
     th.addEventListener('click', () => {
       const k = th.dataset.sort; WA.dir = WA.sort === k ? -WA.dir : (k === 'team' ? 1 : -1); WA.sort = k;
-      for (const o of document.querySelectorAll('#board th[data-sort]')) o.classList.toggle('wa-sorted', o === th);
+      for (const o of document.querySelectorAll('#board th[data-sort]')) { o.classList.toggle('wa-sorted', o === th); o.classList.toggle('wa-asc', o === th && WA.dir > 0); }
       dash.draw('board');
     });
   }

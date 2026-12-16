@@ -1,203 +1,205 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="freeform">
+<link rel="stylesheet" href="fonts.css">
 <style>
 .wa {
-  --bg: #060a14; --panel: #0c1222; --panel2: #101932; --line: rgba(148, 163, 194, 0.14); --line2: rgba(148, 163, 194, 0.26);
-  --ink: #eef2fb; --ink2: #a6b1ca; --ink3: #6f7b98; --hot: #ffb547; --blue: #3d8ef0; --orange: #ec7a2f; --teal: #10b08a; --muted: #4a5573;
-  --display: "Inter Tight", "Inter", var(--font-anthropic-sans), system-ui, sans-serif;
-  font-family: var(--display); color: var(--ink); background:
-    radial-gradient(1100px 520px at 12% -8%, rgba(61, 142, 240, 0.18), transparent 62%),
-    radial-gradient(900px 480px at 100% 4%, rgba(236, 122, 47, 0.12), transparent 60%),
-    var(--bg);
-  border-radius: 18px; padding: clamp(18px, 4vw, 56px); display: grid; gap: clamp(48px, 7vw, 96px); overflow: hidden;
+  --bg: #0b0d12; --panel: #12151c; --panel2: #171b24; --cell: rgba(255, 255, 255, 0.035); --line: rgba(255, 255, 255, 0.08); --line2: rgba(255, 255, 255, 0.16);
+  --ink: #f4f5f8; --ink2: rgba(244, 245, 248, 0.74); --ink3: rgba(244, 245, 248, 0.5); --hot: #f5a524; --blue: #3d8ef0; --orange: #ec7a2f; --teal: #10b08a; --muted: #4a5573;
+  --display: "Barlow Condensed", Impact, "Arial Narrow", sans-serif; --body: "Inter", var(--font-anthropic-sans), "Helvetica Neue", Arial, sans-serif; --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  font-family: var(--body); font-size: 15px; color: var(--ink);
+  background: radial-gradient(900px 420px at 50% -6%, rgba(245, 165, 36, 0.10), transparent 70%), var(--bg);
+  border-radius: 18px; padding: clamp(14px, 2.4vw, 28px); display: grid; gap: 18px; overflow: hidden;
 }
 .wa * { box-sizing: border-box; }
 .wa p { margin: 0; line-height: 1.55; }
 .wa b { font-variant-numeric: tabular-nums; }
+.wa-mono { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); }
+.wa-panel { border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.008)); padding: clamp(16px, 2.4vw, 28px); min-width: 0; }
 
 /* nav */
-.wa-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.wa-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.22em; font-size: 13px; }
-.wa-brand i { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-style: normal; background: linear-gradient(135deg, var(--hot), var(--orange)); color: #1a0e02; font-size: 15px; letter-spacing: 0; }
-.wa-brand span { color: var(--ink3); font-weight: 600; }
-.wa-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.wa-links a { color: var(--ink2); text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid transparent; }
-.wa-links a:hover { color: var(--ink); border-color: var(--line2); }
+.wa-nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 2px 4px 4px; }
+.wa-brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: 0.01em; text-transform: uppercase; }
+.wa-brand i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: var(--hot); color: #1a1100; font-size: 15px; }
+.wa-links { display: flex; gap: 4px; flex-wrap: wrap; }
+.wa-links a { color: var(--ink2); text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 999px; }
+.wa-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
 
 /* hero */
-.wa-hero { display: grid; gap: 22px; }
-.wa-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: var(--hot); text-transform: uppercase; }
-.wa-h1 { font-size: clamp(40px, 7vw, 92px); line-height: 0.95; letter-spacing: -0.035em; font-weight: 800; margin: 0; max-width: 13em;
-  background: linear-gradient(180deg, #ffffff 30%, #9fb4dc); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.wa-lede { font-size: clamp(16px, 1.6vw, 20px); color: var(--ink2); max-width: 46em; }
+.wa-hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(16px, 2.4vw, 28px); align-items: stretch; }
+@media (max-width: 920px) { .wa-hero { grid-template-columns: 1fr; } }
+.wa-hero-l { display: grid; gap: 16px; align-content: start; }
+.wa-kick { display: flex; gap: 8px; align-items: flex-start; }
+.wa-kick::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 2px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 3px rgba(245, 165, 36, 0.25); }
+.wa-h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(52px, 7.2vw, 96px); line-height: 0.86; letter-spacing: 0.005em; margin: 0; }
+.wa-h1 em { font-style: normal; color: var(--hot); }
+.wa-lede { color: var(--ink2); font-size: 16px; line-height: 1.6; max-width: 34em; }
 .wa-lede b { color: var(--ink); }
-.wa-herostats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: 10px; }
-.wa-hs { background: rgba(12, 18, 34, 0.86); padding: 22px 22px 20px; display: grid; gap: 8px; align-content: start; }
-.wa-hs-v { font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; min-height: 1em; }
-.wa-hs-v.hot { color: var(--hot); }
-.wa-hs-v.cool { color: #7fb8ff; }
-.wa-hs-k { color: var(--ink2); font-size: 14px; line-height: 1.45; }
-
-/* section heads */
-.wa-sec { display: grid; gap: 22px; min-width: 0; }
-.wa-sechead { display: grid; gap: 10px; }
-.wa-num { font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: var(--ink3); }
-.wa-num em { font-style: normal; color: var(--hot); }
-.wa-h2 { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; margin: 0; }
-.wa-sub { color: var(--ink2); font-size: 15px; max-width: 52em; }
+.wa-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: auto; min-height: 170px; }
+.wa-tile { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); background: var(--cell); display: grid; gap: 2px; align-content: start; }
+.wa-tile-v { font-family: var(--display); font-size: clamp(34px, 3.4vw, 44px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.wa-tile-k { font-size: 13px; color: var(--ink2); }
 
 /* controls */
-.wa-chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; }
-.wa-chip { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.02); color: var(--ink2); cursor: pointer; transition: all 0.15s ease; }
-.wa-chip:hover { color: var(--ink); border-color: rgba(255, 181, 71, 0.6); }
-.wa-chip[aria-pressed="true"] { background: var(--hot); border-color: var(--hot); color: #1a0e02; box-shadow: 0 0 18px rgba(255, 181, 71, 0.35); }
-.wa-ctrlrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
-.wa-play { font: inherit; font-weight: 800; font-size: 14px; letter-spacing: 0.06em; padding: 12px 22px; border-radius: 999px; border: 0; cursor: pointer; color: #1a0e02;
-  background: linear-gradient(135deg, var(--hot), var(--orange)); box-shadow: 0 8px 30px rgba(236, 122, 47, 0.35); transition: transform 0.15s ease; }
-.wa-play:hover { transform: translateY(-1px); }
-.wa-select { font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--panel2); border: 1px solid var(--line2); border-radius: 999px; padding: 8px 14px; }
+.wa-controls { display: grid; gap: 12px; }
+.wa-chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 32px; }
+.wa-chip { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line2); background: var(--cell); color: var(--ink2); cursor: pointer; transition: all 0.15s ease; text-transform: uppercase; }
+.wa-chip:hover { color: var(--ink); border-color: rgba(245, 165, 36, 0.6); }
+.wa-chip[aria-pressed="true"] { background: var(--hot); border-color: var(--hot); color: #1a1100; }
+.wa-ctrlrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.wa-play { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0.12em; padding: 11px 20px; border-radius: 999px; border: 0; cursor: pointer; color: #1a1100; background: var(--hot); box-shadow: 0 6px 24px rgba(245, 165, 36, 0.3); }
+.wa-play:hover { filter: brightness(1.08); }
+.wa-select { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink); background: var(--panel2); border: 1px solid var(--line2); border-radius: 999px; padding: 8px 12px; }
 
-/* map */
-.wa-map { position: relative; min-height: 420px; }
-.wa-mapbox { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line);
-  background: radial-gradient(rgba(148, 163, 194, 0.09) 1px, transparent 1.2px) 0 0 / 18px 18px, linear-gradient(180deg, #08101f, #050913); }
-.wa-maphead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; padding: 22px 24px 0; }
-.wa-team { font-size: clamp(30px, 4.6vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; }
-.wa-rank { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: var(--ink2); }
-.wa-badge { white-space: nowrap; background: rgba(255, 181, 71, 0.14); color: var(--hot); border: 1px solid rgba(255, 181, 71, 0.4); border-radius: 999px; padding: 3px 9px; }
+/* map card */
+.wa-map { position: relative; min-height: 440px; height: 100%; }
+.wa-mapbox { position: relative; height: 100%; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+  background: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.3px) 0 0 / 16px 16px, #0a0c11; }
+.wa-maphead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px 0; }
+.wa-mapteam { display: flex; gap: 12px; align-items: center; }
+.wa-team { font-family: var(--display); font-size: clamp(28px, 3vw, 36px); font-weight: 800; line-height: 0.9; text-transform: uppercase; }
 .wa-big { text-align: right; }
-.wa-bignum { font-size: clamp(44px, 7vw, 88px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.9; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 40px rgba(61, 142, 240, 0.35); }
-.wa-bigunit { font-size: 11px; font-weight: 700; letter-spacing: 0.24em; color: var(--ink3); margin-top: 8px; }
-.wa-minis { display: flex; flex-wrap: wrap; gap: 26px; padding: 18px 24px 0; }
-.wa-mini { display: grid; gap: 2px; }
-.wa-mini-v { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.wa-mini-k { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; color: var(--ink3); text-transform: uppercase; }
-.wa-ticker { margin: 16px 24px 0; padding: 9px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; min-height: 38px; }
-.wa-ticker b { color: var(--hot); }
-.wa-strip { padding: 4px 24px 20px; }
-.wa-maplegend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--ink3); padding: 0 24px 20px; letter-spacing: 0.04em; }
-.wa-maplegend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; font-style: normal; }
+.wa-bignum { font-family: var(--display); font-size: clamp(36px, 4vw, 50px); font-weight: 800; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.wa-minis { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0 18px; }
+.wa-mini { display: flex; gap: 7px; align-items: baseline; }
+.wa-mini-v { font-family: var(--display); font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wa-ticker { margin: 10px 18px 0; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; min-height: 36px; }
+.wa-ticker b { color: var(--hot); font-weight: 700; }
+.wa-mapsvg { flex: 1; min-height: 0; }
+.wa-strip { padding: 2px 18px 8px; }
+.wa-maplegend { display: flex; gap: 14px; flex-wrap: wrap; padding: 0 18px 14px; }
+.wa-maplegend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 0; font-style: normal; }
 @keyframes wa-pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
 .wa-pulse { transform-box: fill-box; transform-origin: center; animation: wa-pulse 2.2s ease-out infinite; }
+.wa-code { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing: 0.04em; color: var(--ink); background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03)); border: 1px solid var(--line2); }
+.wa-code.sm { width: 28px; height: 28px; font-size: 9px; }
+
+/* bottom line */
+.wa-bottom { position: relative; display: grid; gap: 10px; padding: 16px 20px 16px 24px; border-radius: 16px; border: 1px solid rgba(245, 165, 36, 0.35);
+  background: linear-gradient(90deg, rgba(245, 165, 36, 0.10), rgba(245, 165, 36, 0.03)); font-size: 16px; font-weight: 600; line-height: 1.5; }
+.wa-bottom::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 3px 3px 0; background: var(--hot); }
+.wa-bottom b { color: var(--hot); }
+.wa-pill { justify-self: start; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; font-weight: 700; color: #1a1100; background: var(--hot); padding: 3px 9px; border-radius: 999px; margin-right: 10px; }
+.wa-bl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+
+/* leaders */
+.wa-leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; min-height: 120px; }
+.wa-leader { border-radius: 16px; padding: 16px; background: var(--panel); border: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: center; }
+.wa-leader .wa-mono { grid-column: 1 / -1; }
+.wa-leader-v { font-family: var(--display); font-size: 58px; font-weight: 800; line-height: 0.85; text-align: right; font-variant-numeric: tabular-nums; }
+.wa-leader-k { grid-column: 1 / -1; font-size: 13px; color: var(--ink2); }
 
 /* board */
-.wa-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; min-height: 120px; }
-.wa-tile { border-radius: 16px; padding: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)); display: grid; gap: 6px; }
-.wa-tile-v { font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
-.wa-tile-k { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: var(--ink3); text-transform: uppercase; }
-.wa-leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; min-height: 150px; }
-.wa-leader { position: relative; border-radius: 16px; padding: 20px; background: var(--panel); border: 1px solid var(--line); display: grid; gap: 8px; overflow: hidden; }
-.wa-leader::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--hot), var(--orange)); }
-.wa-leader-h { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: var(--hot); text-transform: uppercase; }
-.wa-leader-v { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-.wa-leader-t { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
-.wa-leader-k { font-size: 12px; color: var(--ink3); }
-.wa-bottom { display: flex; gap: 14px; align-items: baseline; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255, 181, 71, 0.3); background: linear-gradient(90deg, rgba(255, 181, 71, 0.10), rgba(255, 181, 71, 0.02)); font-size: 16px; line-height: 1.5; color: var(--ink2); }
-.wa-bottom b { color: var(--ink); }
-.wa-pill { flex: none; font-size: 11px; letter-spacing: 0.2em; font-weight: 800; color: #1a0e02; background: var(--hot); padding: 4px 10px; border-radius: 999px; }
-.wa-tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.wa-table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
-.wa-table th { text-align: right; font-weight: 700; color: var(--ink3); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 14px 12px; border-bottom: 1px solid var(--line2); cursor: pointer; white-space: nowrap; position: sticky; top: 0; background: var(--panel); user-select: none; }
+.wa-boardhead { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.wa-h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 44px); line-height: 0.95; margin: 0; }
+.wa-tablewrap { overflow-x: auto; }
+.wa-table { border-collapse: separate; border-spacing: 0 6px; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.wa-table th { font-family: var(--mono); text-align: center; font-weight: 700; color: var(--ink3); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 8px 4px; cursor: pointer; white-space: nowrap; user-select: none; }
 .wa-table th:hover { color: var(--ink); }
 .wa-table th.wa-sorted { color: var(--hot); }
-.wa-table th:first-child, .wa-table td:first-child { text-align: left; padding-left: 18px; }
-.wa-table td { text-align: right; padding: 11px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; color: var(--ink); }
-.wa-table td:first-child { font-weight: 700; }
-.wa-table tbody tr:hover td { background-color: rgba(255, 255, 255, 0.04); }
-.wa-table tbody tr:last-child td { border-bottom: 0; }
-.wa-rk { display: inline-block; width: 22px; color: var(--ink3); font-weight: 600; font-size: 12px; }
-.wa-bar { display: inline-block; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 10px; background: linear-gradient(90deg, var(--orange), var(--hot)); }
+.wa-table th.wa-sorted::after { content: " ↓"; }
+.wa-table th.wa-sorted.wa-asc::after { content: " ↑"; }
+.wa-table th:first-child { text-align: left; padding-left: 12px; }
+.wa-table td { text-align: center; padding: 0 10px; height: 44px; white-space: nowrap; background: var(--cell); font-weight: 600; }
+.wa-table td:first-child { border-radius: 10px 0 0 10px; text-align: left; padding-left: 12px; }
+.wa-table td:last-child { border-radius: 0 10px 10px 0; }
+.wa-table tbody tr:hover td { filter: brightness(1.25); }
+.wa-table tbody tr.wa-top td { box-shadow: inset 0 1px 0 var(--hot), inset 0 -1px 0 var(--hot); }
+.wa-table tbody tr.wa-top td:first-child { box-shadow: inset 1px 1px 0 var(--hot), inset 0 -1px 0 var(--hot); }
+.wa-table tbody tr.wa-top td:last-child { box-shadow: inset -1px 1px 0 var(--hot), inset 0 -1px 0 var(--hot); }
+.wa-teamcell { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+.wa-rk { width: 18px; text-align: right; color: var(--ink3); font-family: var(--mono); font-size: 11px; font-weight: 500; }
+.wa-kmcell { text-align: left !important; min-width: 210px; }
+.wa-km { display: grid; gap: 5px; font-family: var(--mono); font-weight: 700; font-size: 12px; }
+.wa-kmtrack { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.wa-kmbar { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--hot)); }
+
+/* key */
+.wa-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 14px; }
+.wa-keyc { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--cell); display: grid; gap: 6px; align-content: start; }
+.wa-keyc h4 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 24px; text-transform: uppercase; color: var(--hot); line-height: 1; }
+.wa-keyc p { font-size: 13.5px; color: var(--ink2); }
+.wa-keyc small { font-family: var(--mono); font-size: 11px; color: var(--ink3); line-height: 1.5; }
 
 /* findings */
-.wa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px; }
-.wa-card { position: relative; border-radius: 20px; padding: clamp(20px, 2.4vw, 30px); background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); display: grid; gap: 14px; align-content: start; min-width: 0; transition: border-color 0.2s ease, transform 0.2s ease; }
-.wa-card:hover { border-color: var(--line2); }
-.wa-card-k { font-size: 11px; font-weight: 700; letter-spacing: 0.22em; color: var(--ink3); }
-.wa-stat { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; min-height: 56px; }
-.wa-stat-v { font-size: clamp(40px, 4.6vw, 60px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.wa-sechead { display: grid; gap: 8px; margin-bottom: 14px; }
+.wa-sub { color: var(--ink2); font-size: 14.5px; max-width: 56em; }
+.wa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 12px; }
+.wa-card { border-radius: 18px; padding: clamp(16px, 2vw, 22px); background: var(--panel); border: 1px solid var(--line); display: grid; gap: 12px; align-content: start; min-width: 0; }
+.wa-stat { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-height: 56px; }
+.wa-stat-v { font-family: var(--display); font-size: clamp(50px, 5vw, 66px); font-weight: 800; line-height: 0.9; font-variant-numeric: tabular-nums; }
 .wa-stat-v.hot { color: var(--hot); }
 .wa-stat-v.cool { color: #7fb8ff; }
 .wa-stat-v.teal { color: #3fd9b0; }
-.wa-stat-arrow { font-size: 26px; color: var(--ink3); font-weight: 700; }
+.wa-stat-arrow { font-family: var(--display); font-size: 30px; color: var(--ink3); font-weight: 700; }
 .wa-stat-k { font-size: 13px; color: var(--ink2); max-width: 22em; line-height: 1.4; }
-.wa-h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; margin: 0; }
-.wa-card .wa-sub { font-size: 14px; }
+.wa-h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 0.98; margin: 0; }
+.wa-card .wa-sub { font-size: 13.5px; }
 .wa-chart { position: relative; min-height: 240px; }
-.wa-chart svg text, .wa-map svg text { font-family: var(--display); }
-.wa-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--ink2); }
+.wa-chart svg text, .wa-map svg text { font-family: var(--mono); }
+.wa-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--ink2); }
 .wa-sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
 
 /* tooltip */
-.wa-tip { position: absolute; pointer-events: none; background: rgba(8, 12, 24, 0.96); border: 1px solid var(--line2); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); border-radius: 10px; padding: 9px 12px; font-size: 12px; line-height: 1.5; white-space: nowrap; z-index: 5; color: var(--ink); backdrop-filter: blur(6px); }
+.wa-tip { position: absolute; pointer-events: none; background: rgba(10, 12, 17, 0.97); border: 1px solid var(--line2); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); border-radius: 10px; padding: 9px 12px; font-size: 12px; line-height: 1.5; white-space: nowrap; z-index: 5; color: var(--ink); }
 .wa-tip > div:first-child { font-weight: 700; }
 .wa-tip .wa-tip-dim { color: var(--ink2); }
 
 /* method */
-.wa details { border-top: 1px solid var(--line); padding-top: 22px; color: var(--ink2); font-size: 14px; line-height: 1.6; }
-.wa details summary { cursor: pointer; font-weight: 800; color: var(--ink); font-size: 15px; letter-spacing: 0.02em; }
-.wa details ul { margin: 14px 0 0; padding-left: 1.2em; }
-.wa details a { color: #7fb8ff; }
+.wa details { color: var(--ink2); font-size: 14px; line-height: 1.6; }
+.wa details summary { cursor: pointer; font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink2); }
+.wa details ul { margin: 12px 0 0; padding-left: 1.2em; }
 
 /* reveal on scroll */
 .wa-reveal { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2, .7, .2, 1); }
-.wa-reveal.wa-pre { opacity: 0; transform: translateY(28px); }
+.wa-reveal.wa-pre { opacity: 0; transform: translateY(24px); }
 @media (prefers-reduced-motion: reduce) { .wa-reveal.wa-pre { opacity: 1; transform: none; } .wa-pulse { animation: none; } }
-@media (max-width: 560px) { .wa-big { text-align: left; } .wa-maphead { padding: 18px 16px 0; } .wa-minis, .wa-strip, .wa-maplegend { padding-left: 16px; padding-right: 16px; } .wa-ticker { margin: 14px 16px 0; } }
+@media (max-width: 560px) { .wa-maphead { flex-wrap: wrap; } .wa-big { text-align: left; } .wa-tiles { min-height: 0; } }
 </style>
 
 <div class="wa" id="wa">
   <nav class="wa-nav">
-    <div class="wa-brand"><i>✈</i>AIRTIME <span>WNBA REST &amp; TRAVEL</span></div>
-    <div class="wa-links"><a href="#fly">Fly a season</a><a href="#board">Travel board</a><a href="#findings">Findings</a><a href="#method">Method</a></div>
+    <div class="wa-brand"><i>✈</i>WNBA Airtime</div>
+    <div class="wa-links"><a href="#fly">Fly a season</a><a href="#board">All teams</a><a href="#findings">Findings</a><a href="#method">Method</a></div>
   </nav>
 
-  <header class="wa-hero">
-    <div class="wa-kicker">WNBA · 2003–2026 · every regular-season game</div>
-    <h1 class="wa-h1">Does jet lag still beat WNBA road teams?</h1>
-    <p class="wa-lede">When an East Coast team plays in LA at 7pm, it's <b>10pm on their body clock</b>. For years that cost road teams real games. Then, around 2017, the penalty vanished. Here's every flight, every late tip, and what the box scores say.</p>
-    <div class="wa-herostats">
-      <div class="wa-hs"><div class="wa-hs-v hot" data-draw="hero-then" data-source="eras" data-field="c" data-where="scen=Late body-clock tip on a West trip&amp;era=2010-16">—</div><div class="wa-hs-k">points of road win chance lost to a late body-clock tip after flying west, 2010–16</div></div>
-      <div class="wa-hs"><div class="wa-hs-v cool" data-draw="hero-now" data-source="eras" data-field="c" data-where="scen=Late body-clock tip on a West trip&amp;era=2024-26 (charters)">—</div><div class="wa-hs-k">the same situation in 2024–26. Statistically, no penalty left.</div></div>
-      <div class="wa-hs"><div class="wa-hs-v" data-draw="hero-km" data-source="league">—</div><div class="wa-hs-k" data-draw="hero-km-k">km flown by the league in the latest season</div></div>
+  <header id="fly" class="wa-panel" data-embeddable>
+    <div class="wa-hero">
+      <div class="wa-hero-l">
+        <div class="wa-kick wa-mono" data-draw="hero-kick">WNBA · every regular-season game since 2003</div>
+        <h1 class="wa-h1">Jet lag <em>&amp;</em> tip-off</h1>
+        <p class="wa-lede">When an East Coast team plays in LA at 7pm, it's <b>10pm on their body clock</b>. That late tip used to cost road teams <b data-draw="hero-then" data-source="eras" data-field="c" data-where="scen=Late body-clock tip on a West trip&amp;era=2010-16">—</b> points of win chance (2010–16). Since charters it's <b data-draw="hero-now" data-source="eras" data-field="c" data-where="scen=Late body-clock tip on a West trip&amp;era=2024-26 (charters)">—</b>. Pick a team to fly its season.</p>
+        <div class="wa-tiles" id="board-tiles" data-draw="tiles" data-source="league"></div>
+      </div>
+      <div class="wa-map" data-draw="map" data-source="legs travel_board"></div>
     </div>
   </header>
 
-  <section id="fly" class="wa-sec wa-reveal" data-embeddable>
-    <div class="wa-sechead">
-      <div class="wa-num"><em>01</em> — FLY A SEASON</div>
-      <h2 class="wa-h2">Every flight, in schedule order.</h2>
-      <p class="wa-sub">Pick a team. The plane flies the season game by game while the distance, time zones and record count up. Hover any route or game for the tip-off time locally and back home.</p>
-    </div>
+  <div class="wa-controls">
     <div class="wa-chips" data-draw="pick-team" data-source="legs" role="group" aria-label="Team"></div>
     <div class="wa-ctrlrow">
       <div class="wa-chips" data-draw="pick-season" data-source="legs" role="group" aria-label="Season"></div>
       <button class="wa-play" id="wa-play" type="button">▶ FLY THE SEASON</button>
     </div>
-    <div class="wa-map" data-draw="map" data-source="legs travel_board"></div>
-  </section>
+  </div>
 
-  <section id="board" class="wa-sec wa-reveal" data-embeddable>
-    <div class="wa-sechead">
-      <div class="wa-num"><em>02</em> — THE TRAVEL BOARD</div>
-      <h2 class="wa-h2">Who flew the most, rested the least.</h2>
-      <p class="wa-sub">Distances are flights between game cities, estimated from the schedule. Zone hours add up every time-zone change. 3-in-4 counts games that were a team's third in four nights. Tired and rested count games on less, or more, rest than the opponent. Click any column to sort.</p>
+  <div class="wa-bottom" id="board-bottom"><div class="wa-bl"><span class="wa-pill">↳ BOTTOM LINE</span><span data-draw="bottom-line">—</span></div></div>
+
+  <div class="wa-leaders" id="board-leaders" data-draw="leaders" data-source="travel_board"></div>
+
+  <section id="board" class="wa-panel wa-reveal" data-embeddable>
+    <div class="wa-boardhead">
+      <h2 class="wa-h2" data-draw="board-title">All teams</h2>
+      <div class="wa-ctrlrow"><span class="wa-mono" data-draw="board-avg"></span><select class="wa-select" data-draw="pick-board-season" aria-label="Season for the travel board" data-source="travel_board"></select></div>
     </div>
-    <div class="wa-ctrlrow"><select class="wa-select" data-draw="pick-board-season" aria-label="Season for the travel board" data-source="travel_board"></select></div>
-    <div class="wa-tiles" id="board-tiles" data-draw="tiles" data-source="league"></div>
-    <div class="wa-leaders" id="board-leaders" data-draw="leaders" data-source="travel_board"></div>
-    <p class="wa-bottom" id="board-bottom"><span class="wa-pill">BOTTOM LINE</span><span data-draw="bottom-line">—</span></p>
     <div class="wa-tablewrap">
       <table class="wa-table" data-source="travel_board" data-row-key="season,team">
         <thead><tr>
           <th data-field="team" data-sort="team">Team</th>
-          <th data-field="games" data-sort="games">GP</th>
-          <th data-field="km" data-sort="km">Km flown</th>
-          <th data-field="km_per_game" data-sort="km_per_game">Km / G</th>
-          <th data-field="tz_hours" data-sort="tz_hours">Zone hrs</th>
-          <th data-field="b2b" data-sort="b2b">B2B</th>
-          <th data-field="g3in4" data-sort="g3in4">3-in-4</th>
-          <th data-field="long_trip_games" data-sort="long_trip_games">Long trip</th>
-          <th data-field="long_trip_km" data-sort="long_trip_km">Trip km</th>
+          <th data-field="km" data-sort="km">Km</th>
+          <th data-field="tz_hours" data-sort="tz_hours">Time zones</th>
+          <th data-field="b2b" data-sort="b2b">Back-to-backs</th>
+          <th data-field="g3in4" data-sort="g3in4">3 in 4</th>
+          <th data-field="long_trip_games" data-sort="long_trip_games">Longest trip</th>
           <th data-field="tired" data-sort="tired">Tired</th>
           <th data-field="rested" data-sort="rested">Rested</th>
           <th data-field="win_pct" data-sort="win_pct">Win %</th>
@@ -205,17 +207,25 @@
         <tbody data-draw="board"></tbody>
       </table>
     </div>
+    <div class="wa-key">
+      <div class="wa-keyc"><h4>Km</h4><p>Straight-line distance between the arenas of consecutive games, added up over the season, starting from home.</p><small>Real flights run a little longer.</small></div>
+      <div class="wa-keyc"><h4>Time zones</h4><p>Every time-zone hour crossed between one game and the next, added up.</p><small>Chicago to Los Angeles adds 2.</small></div>
+      <div class="wa-keyc"><h4>Back-to-backs</h4><p>Games played the day after another game, with no day off in between.</p><small>Friday, then Saturday: Saturday counts.</small></div>
+      <div class="wa-keyc"><h4>3 in 4</h4><p>Games that are at least the third in a window of four nights.</p><small>Tue, Thu, Fri: Friday counts.</small></div>
+      <div class="wa-keyc"><h4>Longest trip</h4><p>The most road games in a row before the team plays at home again.</p><small>A 6 means six straight away games.</small></div>
+      <div class="wa-keyc"><h4>Tired / Rested</h4><p>Games where the team had fewer, or more, days off than its opponent.</p><small>0 days off against an opponent on 2: tired.</small></div>
+    </div>
   </section>
 
-  <section id="findings" class="wa-sec">
-    <div class="wa-sechead wa-reveal">
-      <div class="wa-num"><em>03</em> — WHAT THE DATA SAYS</div>
-      <h2 class="wa-h2">Six things 10,090 team-games tell us.</h2>
-      <p class="wa-sub">Every comparison is fair: each team is measured against itself in the same season, with opponent strength, home court and back-to-backs taken out. Lines on the bars are 95% ranges. If one crosses zero, the effect could be chance.</p>
+  <section id="findings" class="wa-panel wa-reveal">
+    <div class="wa-sechead">
+      <div class="wa-mono">What the box scores say · 10,090 team-games</div>
+      <h2 class="wa-h2">Does travel actually cost games?</h2>
+      <p class="wa-sub">Every comparison is fair: each team against itself in the same season, with opponent strength, home court and back-to-backs taken out. Lines on bars are 95% ranges: if one crosses zero, the effect could be chance.</p>
     </div>
     <div class="wa-grid">
-      <article id="f-era" class="wa-card wa-reveal" data-embeddable>
-        <div class="wa-card-k">FINDING 01</div>
+      <article id="f-era" class="wa-card" data-embeddable>
+        <div class="wa-mono">Finding 01</div>
         <div class="wa-stat" data-draw="stat-era" data-source="eras"></div>
         <h3 class="wa-h3">The jet-lag penalty was real. Then it disappeared.</h3>
         <p class="wa-sub">Change in road win chance against a normal road game, by era. It faded before full-time charter flights arrived in 2024, so charters aren't the whole story.</p>
@@ -223,16 +233,16 @@
         <div class="wa-chart" data-draw="era" data-source="eras" role="img" aria-label="Change in road win chance by era for two jet-lag situations"></div>
       </article>
 
-      <article id="f-clock" class="wa-card wa-reveal" data-embeddable>
-        <div class="wa-card-k">FINDING 02</div>
+      <article id="f-clock" class="wa-card" data-embeddable>
+        <div class="wa-mono">Finding 02</div>
         <div class="wa-stat" data-draw="stat-clock" data-source="clock"></div>
         <h3 class="wa-h3">What time is it back home at tip-off?</h3>
         <p class="wa-sub">Road win chance by tip time on the visitors' home clock, all seasons. Late tips happen almost only on West Coast trips, and early ones on East Coast trips.</p>
         <div class="wa-chart" data-draw="clock" data-source="clock" role="img" aria-label="Road win chance by tip-off time on the visitors' home clock"></div>
       </article>
 
-      <article id="f-zones" class="wa-card wa-reveal" data-embeddable>
-        <div class="wa-card-k">FINDING 03</div>
+      <article id="f-zones" class="wa-card" data-embeddable>
+        <div class="wa-mono">Finding 03</div>
         <div class="wa-stat" data-draw="stat-zones" data-source="zones"></div>
         <h3 class="wa-h3">The raw numbers lie.</h3>
         <p class="wa-sub">East-based teams look awful out west, but mostly because Western teams were stronger for 20 years. Compared with themselves, teams play about the same in every time zone.</p>
@@ -240,8 +250,8 @@
         <div class="wa-chart" data-draw="zones" data-source="zones" role="img" aria-label="Road win rate by time zones from home, raw and fair"></div>
       </article>
 
-      <article id="f-players" class="wa-card wa-reveal" data-embeddable>
-        <div class="wa-card-k">FINDING 04</div>
+      <article id="f-players" class="wa-card" data-embeddable>
+        <div class="wa-mono">Finding 04</div>
         <div class="wa-stat" data-draw="stat-players" data-source="players"></div>
         <h3 class="wa-h3">Tired legs don't show up as missed shots.</h3>
         <p class="wa-sub">Each player against her own road average that season. Free throws have no defender, so they're the cleanest fatigue test. Every range includes zero.</p>
@@ -249,16 +259,16 @@
         <div class="wa-chart" data-draw="players" data-source="players" role="img" aria-label="Player shooting compared with own average, by travel situation"></div>
       </article>
 
-      <article id="f-teams" class="wa-card wa-reveal" data-embeddable>
-        <div class="wa-card-k">FINDING 05</div>
+      <article id="f-teams" class="wa-card" data-embeddable>
+        <div class="wa-mono">Finding 05</div>
         <div class="wa-stat" data-draw="stat-teams" data-source="teams_sig"></div>
         <h3 class="wa-h3">Distance alone doesn't hurt anyone.</h3>
         <p class="wa-sub">Net rating change per 1,000 km flown, from every road game in each franchise's history. One-team, one-season charts like the NBA paper's swing as much as random shuffles do.</p>
         <div class="wa-chart" data-draw="teams" data-source="team_slopes" role="img" aria-label="Effect of distance flown on each franchise's net rating"></div>
       </article>
 
-      <article id="f-home" class="wa-card wa-reveal" data-embeddable>
-        <div class="wa-card-k">FINDING 06</div>
+      <article id="f-home" class="wa-card" data-embeddable>
+        <div class="wa-mono">Finding 06</div>
         <div class="wa-stat" data-draw="stat-home" data-source="home_court"></div>
         <h3 class="wa-h3">Home court is shrinking, and travel isn't why.</h3>
         <p class="wa-sub">Home teams' win rate by season. It fell just as much against visitors from next door as against cross-country flyers.</p>
@@ -267,7 +277,7 @@
     </div>
   </section>
 
-  <details id="method">
+  <details id="method" class="wa-panel">
     <summary>How this was measured</summary>
     <ul>
       <li>Data: ESPN schedules and team and player box scores (sportsdataverse), regular seasons 2003–2026. The 2020 bubble and All-Star games are left out.</li>
