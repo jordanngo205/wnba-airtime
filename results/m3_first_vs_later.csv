@@ -1,0 +1,91 @@
+outcome,label,term,coef,se,p,lo,hi,n_term,n
+margin,Point margin,w_first,0.0410,0.5321,0.9386,-1.0019,1.0839,552.0000,10090
+margin,Point margin,w_later,-0.5808,0.5455,0.2870,-1.6499,0.4884,522.0000,10090
+margin,Point margin,e_first,-0.7120,0.4894,0.1457,-1.6712,0.2471,687.0000,10090
+margin,Point margin,e_later,0.5278,0.6550,0.4203,-0.7559,1.8115,379.0000,10090
+margin,Point margin,w_first_minus_later,0.6218,0.7375,0.3992,-0.8238,2.0673,,10090
+margin,Point margin,e_first_minus_later,-1.2398,0.8122,0.1269,-2.8318,0.3521,,10090
+win,Win probability (pts),w_first,-2.7170,2.0342,0.1817,-6.7040,1.2700,552.0000,10090
+win,Win probability (pts),w_later,-2.7258,2.0530,0.1843,-6.7497,1.2980,522.0000,10090
+win,Win probability (pts),e_first,-4.5392,1.8559,0.0144,-8.1767,-0.9018,687.0000,10090
+win,Win probability (pts),e_later,0.3689,2.4828,0.8819,-4.4974,5.2352,379.0000,10090
+win,Win probability (pts),w_first_minus_later,0.0088,2.7638,0.9974,-5.4081,5.4258,,10090
+win,Win probability (pts),e_first_minus_later,-4.9081,3.0414,0.1066,-10.8692,1.0530,,10090
+net_rtg,Net rating (per 100 poss),w_first,0.0611,0.6738,0.9277,-1.2594,1.3817,552.0000,10090
+net_rtg,Net rating (per 100 poss),w_later,-0.6390,0.6901,0.3545,-1.9917,0.7136,522.0000,10090
+net_rtg,Net rating (per 100 poss),e_first,-0.8248,0.6174,0.1815,-2.0348,0.3852,687.0000,10090
+net_rtg,Net rating (per 100 poss),e_later,0.6661,0.8262,0.4202,-0.9534,2.2855,379.0000,10090
+net_rtg,Net rating (per 100 poss),w_first_minus_later,0.7001,0.9334,0.4532,-1.1294,2.5297,,10090
+net_rtg,Net rating (per 100 poss),e_first_minus_later,-1.4909,1.0212,0.1443,-3.4924,0.5107,,10090
+ortg,Offensive rating,w_first,1.1032,0.6377,0.0836,-0.1467,2.3531,552.0000,10090
+ortg,Offensive rating,w_later,-0.0903,0.6644,0.8919,-1.3924,1.2118,522.0000,10090
+ortg,Offensive rating,e_first,-0.3061,0.6162,0.6193,-1.5139,0.9016,687.0000,10090
+ortg,Offensive rating,e_later,0.9593,0.7191,0.1822,-0.4502,2.3688,379.0000,10090
+ortg,Offensive rating,w_first_minus_later,1.1935,0.7466,0.1099,-0.2698,2.6568,,10090
+ortg,Offensive rating,e_first_minus_later,-1.2654,0.7808,0.1051,-2.7957,0.2648,,10090
+drtg,Defensive rating (lower = better),w_first,1.0421,0.6187,0.0921,-0.1705,2.2548,552.0000,10090
+drtg,Defensive rating (lower = better),w_later,0.5488,0.6628,0.4077,-0.7503,1.8478,522.0000,10090
+drtg,Defensive rating (lower = better),e_first,0.5187,0.6027,0.3895,-0.6626,1.7000,687.0000,10090
+drtg,Defensive rating (lower = better),e_later,0.2932,0.7647,0.7014,-1.2056,1.7920,379.0000,10090
+drtg,Defensive rating (lower = better),w_first_minus_later,0.4934,0.7240,0.4956,-0.9257,1.9125,,10090
+drtg,Defensive rating (lower = better),e_first_minus_later,0.2255,0.8084,0.7803,-1.3590,1.8099,,10090
+efg,eFG%,w_first,0.5231,0.3757,0.1639,-0.2133,1.2595,552.0000,10090
+efg,eFG%,w_later,-0.4071,0.3876,0.2935,-1.1668,0.3525,522.0000,10090
+efg,eFG%,e_first,-0.1457,0.3531,0.6799,-0.8378,0.5464,687.0000,10090
+efg,eFG%,e_later,0.3372,0.4185,0.4204,-0.4830,1.1575,379.0000,10090
+efg,eFG%,w_first_minus_later,0.9302,0.4537,0.0403,0.0410,1.8195,,10090
+efg,eFG%,e_first_minus_later,-0.4829,0.4656,0.2997,-1.3956,0.4297,,10090
+fg3_pct,3P%,w_first,-0.5101,0.6705,0.4468,-1.8242,0.8040,552.0000,10090
+fg3_pct,3P%,w_later,-1.6555,0.6595,0.0121,-2.9481,-0.3628,522.0000,10090
+fg3_pct,3P%,e_first,-0.3213,0.5950,0.5892,-1.4875,0.8449,687.0000,10090
+fg3_pct,3P%,e_later,0.6664,0.6960,0.3384,-0.6978,2.0306,379.0000,10090
+fg3_pct,3P%,w_first_minus_later,1.1454,0.7784,0.1412,-0.3803,2.6710,,10090
+fg3_pct,3P%,e_first_minus_later,-0.9877,0.7602,0.1939,-2.4777,0.5023,,10090
+ft_pct,FT%,w_first,-0.1737,0.6172,0.7783,-1.3834,1.0359,551.0000,10087
+ft_pct,FT%,w_later,0.1610,0.5946,0.7866,-1.0045,1.3264,522.0000,10087
+ft_pct,FT%,e_first,-0.2637,0.5196,0.6118,-1.2821,0.7547,687.0000,10087
+ft_pct,FT%,e_later,-0.6345,0.6286,0.3128,-1.8665,0.5975,379.0000,10087
+ft_pct,FT%,w_first_minus_later,-0.3347,0.7220,0.6430,-1.7498,1.0804,,10087
+ft_pct,FT%,e_first_minus_later,0.3708,0.6813,0.5863,-0.9645,1.7061,,10087
+tov_pct,Turnover %,w_first,-0.1892,0.2237,0.3978,-0.6277,0.2494,552.0000,10090
+tov_pct,Turnover %,w_later,-0.5176,0.2356,0.0280,-0.9794,-0.0558,522.0000,10090
+tov_pct,Turnover %,e_first,0.1310,0.2237,0.5582,-0.3075,0.5694,687.0000,10090
+tov_pct,Turnover %,e_later,-0.3219,0.2742,0.2405,-0.8593,0.2156,379.0000,10090
+tov_pct,Turnover %,w_first_minus_later,0.3285,0.2623,0.2106,-0.1857,0.8427,,10090
+tov_pct,Turnover %,e_first_minus_later,0.4528,0.2968,0.1270,-0.1288,1.0345,,10090
+orb_pct,Off. rebound %,w_first,0.3207,0.4279,0.4535,-0.5179,1.1593,552.0000,10090
+orb_pct,Off. rebound %,w_later,0.0900,0.4339,0.8357,-0.7604,0.9404,522.0000,10090
+orb_pct,Off. rebound %,e_first,-0.4106,0.3953,0.2988,-1.1853,0.3640,687.0000,10090
+orb_pct,Off. rebound %,e_later,0.4102,0.4899,0.4024,-0.5500,1.3704,379.0000,10090
+orb_pct,Off. rebound %,w_first_minus_later,0.2307,0.5094,0.6507,-0.7678,1.2292,,10090
+orb_pct,Off. rebound %,e_first_minus_later,-0.8209,0.5330,0.1235,-1.8656,0.2238,,10090
+fouls,Fouls,w_first,-0.1007,0.2086,0.6294,-0.5095,0.3082,552.0000,10090
+fouls,Fouls,w_later,-0.7837,0.2152,0.0003,-1.2054,-0.3619,522.0000,10090
+fouls,Fouls,e_first,0.0059,0.1972,0.9763,-0.3807,0.3924,687.0000,10090
+fouls,Fouls,e_later,-0.1889,0.2314,0.4144,-0.6424,0.2647,379.0000,10090
+fouls,Fouls,w_first_minus_later,0.6830,0.2425,0.0048,0.2078,1.1582,,10090
+fouls,Fouls,e_first_minus_later,0.1947,0.2529,0.4412,-0.3009,0.6903,,10090
+pace,Pace (possessions),w_first,-0.4437,0.2754,0.1072,-0.9834,0.0961,552.0000,10090
+pace,Pace (possessions),w_later,-0.4580,0.2523,0.0695,-0.9524,0.0365,522.0000,10090
+pace,Pace (possessions),e_first,0.4904,0.2638,0.0630,-0.0267,1.0074,687.0000,10090
+pace,Pace (possessions),e_later,-0.0133,0.2957,0.9642,-0.5928,0.5663,379.0000,10090
+pace,Pace (possessions),w_first_minus_later,0.0143,0.2759,0.9587,-0.5265,0.5551,,10090
+pace,Pace (possessions),e_first_minus_later,0.5037,0.3045,0.0981,-0.0931,1.1005,,10090
+h1_margin,1st-half margin,w_first,0.4519,0.4275,0.2905,-0.3860,1.2897,552.0000,10090
+h1_margin,1st-half margin,w_later,-1.2052,0.4357,0.0057,-2.0591,-0.3513,522.0000,10090
+h1_margin,1st-half margin,e_first,-0.5653,0.3899,0.1472,-1.3295,0.1990,687.0000,10090
+h1_margin,1st-half margin,e_later,-0.0051,0.5026,0.9920,-0.9902,0.9801,379.0000,10090
+h1_margin,1st-half margin,w_first_minus_later,1.6570,0.5950,0.0054,0.4909,2.8231,,10090
+h1_margin,1st-half margin,e_first_minus_later,-0.5602,0.6236,0.3690,-1.7824,0.6620,,10090
+h2_margin,2nd-half margin,w_first,-0.4109,0.4168,0.3243,-1.2278,0.4061,552.0000,10090
+h2_margin,2nd-half margin,w_later,0.6244,0.4213,0.1383,-0.2013,1.4501,522.0000,10090
+h2_margin,2nd-half margin,e_first,-0.1468,0.3859,0.7037,-0.9031,0.6095,687.0000,10090
+h2_margin,2nd-half margin,e_later,0.5329,0.5075,0.2937,-0.4618,1.5275,379.0000,10090
+h2_margin,2nd-half margin,w_first_minus_later,-1.0353,0.5663,0.0675,-2.1452,0.0747,,10090
+h2_margin,2nd-half margin,e_first_minus_later,-0.6797,0.6313,0.2816,-1.9169,0.5576,,10090
+q4_margin,4th-quarter margin (2006+),w_first,-0.1782,0.3308,0.5900,-0.8266,0.4701,491.0000,8912
+q4_margin,4th-quarter margin (2006+),w_later,0.0765,0.3403,0.8221,-0.5904,0.7435,461.0000,8912
+q4_margin,4th-quarter margin (2006+),e_first,-0.3286,0.3065,0.2838,-0.9294,0.2722,603.0000,8912
+q4_margin,4th-quarter margin (2006+),e_later,0.4443,0.4034,0.2708,-0.3464,1.2350,344.0000,8912
+q4_margin,4th-quarter margin (2006+),w_first_minus_later,-0.2547,0.4545,0.5751,-1.1455,0.6360,,8912
+q4_margin,4th-quarter margin (2006+),e_first_minus_later,-0.7729,0.4998,0.1220,-1.7524,0.2066,,8912
