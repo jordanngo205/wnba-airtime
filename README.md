@@ -110,6 +110,28 @@ bootstrap ranges by game.
 * **josedv82/airball**: an R package of NBA schedule metrics. It has no WNBA data, but its density
   flags (B2B, 3-in-4, 4-in-5, 5-in-7) are the right definitions and are used here.
 
+## Checked against Leota et al. (2026)
+
+Leota, Miller, Czeisler, Cook, Mascaro, Smithies, Nelthropp & Facer-Childs, *Sports Medicine – Open* 12:94 (2026) studied WNBA travel for 2007–2024. They report that home teams that had just flown east lost by more, and that away teams that had flown more miles in the past week let in more points. `src/06_leota_replication.py` rebuilds their setup on our data: jet lag defined their way, miles in the past 7 days, games in the past 10 days, the previous game's margin, the win % gap and tip time. It uses a mixed model with team-season and opponent-season effects.
+
+| | Paper | Our data, same years | 2007–16 | 2017–23 | 2024–26 |
+|---|---|---|---|---|---|
+| Average margin, home after flying east | +0.69 | +0.66 | | | |
+| Average margin, away after flying west | −3.41 | −3.43 | | | |
+| Home flew east (std. beta) | −0.15, p = .049 | −0.14, p = .073 | | | |
+| Home flew east (points) | | −2.1, p = .075 | **−3.2, p = .031** | −0.6 | +1.6 |
+| Away, points let in per 1,000 miles | +0.37 | +0.32, p = .068 | | | |
+| Away margin per 1,000 miles | | | −0.46 (mixed p = .025) | ~0 | ~0 |
+
+What this means:
+- **The data match the paper.** The raw averages agree to within a tenth or two of a point.
+- **Their headline effects point the same way here but are borderline** (p ≈ .07 rather than < .05). Small changes in which games are included are enough to move a result like this across the line.
+- **Both effects come from 2007–16.** After 2017 they shrink to nothing, which fits our own finding that jet-lag penalties faded before full-time charter flights arrived. Pooling 2007–24 averages over a real effect and a later absence of one.
+- **One new 2024–26 signal:** away teams that had just flown east lost by 3.9 points more (p = .022). That rests on only 78 games and is one result out of many tested, so treat it as something to watch, not a finding.
+- **Home court is shrinking in both studies:** about −0.5 points of home margin per season.
+
+Outputs: `results/r1_leota_replication.csv`, `results/r1_leota_notes.txt`, `data/web/leota.json` (Finding 07 on the page).
+
 ## Caveats
 
 * Tip times are set for TV, so late West Coast tips aren't random. The fixed effects absorb team and
@@ -128,6 +150,7 @@ python src/02_build.py       # -> data/processed/team_games.csv
 python src/03_analyze.py     # first-round models -> results/m*.csv, figures/01-04
 python src/04_deep_dive.py   # deep dive -> results/d*.csv, figures/05-14
 python src/05_web_export.py  # data files for the interactive page -> data/web/*.json
+python src/06_leota_replication.py  # replication of Leota et al. 2026 (~8 min) -> results/r1_*, data/web/leota.json
 ```
 
 The interactive page itself is in `web/` (`index.html`, `app.js`, `basemap.js`).

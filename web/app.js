@@ -103,11 +103,17 @@
       .tween('text', () => (t) => { node.textContent = f(to * t); }).on('end interrupt', () => { node.textContent = f(to); }));
   }
 
+  // the season the travel board shows: the latest one until the reader picks another
+  function boardSeason() {
+    if (!WA.boardSeason) { const b = get('travel_board'); if (b && b.length) WA.boardSeason = d3.max(b, (r) => +r.season); }
+    return WA.boardSeason;
+  }
+
   // ---------- hero ----------
   const eraVal = (era, scen = LATE) => { const r = get('eras'); const v = r && r.find((x) => x.scen === scen && x.era === era); return v ? +v.c : null; };
   dash.draw('hero-then', (el) => { const v = eraVal('2010-16'); if (v == null) { el.textContent = '—'; return; } countUp(el, v, sgn); });
   dash.draw('hero-now', (el) => { const v = eraVal('2024-26 (charters)'); if (v == null) { el.textContent = '—'; return; } countUp(el, v, sgn); });
-  dash.draw('hero-kick', (el) => { const L = get('league'); const yr = WA.boardSeason || (L && L.length ? L[L.length - 1].season : ''); el.textContent = `WNBA · ${yr} regular season · every game since 2003`; });
+  dash.draw('hero-kick', (el) => { const L = get('league'); const yr = boardSeason() || (L && L.length ? L[L.length - 1].season : ''); el.textContent = `WNBA · ${yr} regular season · every game since 2003`; });
 
   // ---------- pickers ----------
   function chips(el, items, current, onPick) {
@@ -140,7 +146,7 @@
   dash.draw('pick-board-season', (sel) => {
     const b = get('travel_board'); if (!b) { sel.replaceChildren(new Option('Season', '')); return; }
     const seasons = Array.from(new Set(b.map((r) => +r.season))).sort((x, y) => y - x);
-    if (!WA.boardSeason) WA.boardSeason = seasons[0];
+    boardSeason();
     sel.replaceChildren(...seasons.map((s) => new Option(`${s} season`, String(s))));
     sel.value = String(WA.boardSeason);
     sel.onchange = () => { WA.boardSeason = +sel.value; for (const n of ['board', 'tiles', 'leaders', 'bottom-line', 'hero-kick', 'board-title', 'board-avg']) dash.draw(n); };
@@ -298,6 +304,8 @@
       arcs.attr('stroke', 'rgba(226,230,240,0.06)');
       cells.attr('opacity', 0.18);
       plane.style('display', null); active.style('display', null);
+      const running = [kmEl, gNum, wEl, lEl, zNum];
+      for (const n of running) for (const a of ['data-source', 'data-field', 'data-where']) n.removeAttribute(a);
       let kmDone = 0, tzDone = 0, wins = 0, last = -1;
       const tzSteps = legs.map((r, i) => Math.abs(+r.tz - (i ? +legs[i - 1].tz : 0)));
       const kmTotal = brow ? +brow.km : d3.sum(legs, (r) => +r.km);
@@ -342,6 +350,8 @@
           kmEl.textContent = fmt(kmTotal);
           if (brow) { zNum.textContent = f1(brow.tz_hours); gNum.textContent = brow.games; }
           if (rec) { wEl.textContent = rec.wins; lEl.textContent = rec.losses; }
+          if (brow) { mark(kmEl, 'travel_board', 'km', where); mark(gNum, 'travel_board', 'games', where); mark(zNum, 'travel_board', 'tz_hours', where); }
+          if (rec) { mark(wEl, 'records', 'wins', where); mark(lEl, 'records', 'losses', where); }
           labels.attr('fill', (c) => (isHome(c) ? '#fff' : 'rgba(244,245,248,0.6)'));
           say([['SEASON COMPLETE', true], [` · ${fmt(kmTotal)} km in the air${rec ? ` · ${rec.wins}–${rec.losses}` : ''}. Pick another team to fly it.`, false]]);
         }
@@ -354,7 +364,7 @@
   // ---------- travel board ----------
   dash.draw('tiles', (el) => {
     const L = get('league'); if (!L) { placeholder(el, 'travel_board'); return; }
-    const row = L.find((r) => +r.season === WA.boardSeason) || L[L.length - 1];
+    const row = L.find((r) => +r.season === boardSeason()) || L[L.length - 1];
     el.replaceChildren();
     const items = [['total_km', 'air km, league-wide', (v) => fmt(Math.round(v))], ['earth_laps', 'times around the Earth', f1],
       ['km_per_team', 'km per team', (v) => fmt(Math.round(v))], ['b2b', 'back-to-backs', (v) => fmt(Math.round(v))]];
@@ -371,7 +381,7 @@
   }
   dash.draw('leaders', (el) => {
     const B = get('travel_board'); if (!B) { placeholder(el, 'travel_board'); return; }
-    const b = B.filter((r) => +r.season === WA.boardSeason);
+    const b = B.filter((r) => +r.season === boardSeason());
     el.replaceChildren();
     for (const [field, title, unit] of [['km', 'Most km', 'km'], ['b2b', 'Most back-to-backs', 'back-to-backs'], ['tired', 'Most often tired', 'games on less rest'], ['long_trip_games', 'Longest road trip', 'games in a row']]) {
       const { row, ties } = leader(b, field); if (!row) continue;
@@ -383,7 +393,8 @@
   });
   dash.draw('bottom-line', (el) => {
     const B = get('travel_board'); if (!B) { el.textContent = '—'; return; }
-    const b = B.filter((r) => +r.season === WA.boardSeason);
+    const b = B.filter((r) => +r.season === boardSeason());
+    if (!b.length) { el.textContent = '—'; return; }
     const far = leader(b, 'km'), near = d3.least(b, (r) => +r.km), tired = leader(b, 'tired');
     el.replaceChildren();
     const s = (t) => el.append(document.createTextNode(t));
@@ -393,10 +404,10 @@
     s(`${tired.row.team}${tired.ties > 0 ? ` (+${tired.ties} tied)` : ''} played the most games on less rest than the opponent (`); n(tired.row, 'tired', tired.row.tired); s('). Rest edges barely move results, though: about ±0.4 points a game.');
   });
 
-  dash.draw('board-title', (el) => { const B = get('travel_board'); const n = B ? B.filter((r) => +r.season === WA.boardSeason).length : null; el.textContent = n ? `All ${n} teams` : 'All teams'; });
+  dash.draw('board-title', (el) => { const B = get('travel_board'); const n = B ? B.filter((r) => +r.season === boardSeason()).length : null; el.textContent = n ? `All ${n} teams` : 'All teams'; });
   dash.draw('board-avg', (el) => {
     const L = get('league'); el.replaceChildren(); if (!L) return;
-    const row = L.find((r) => +r.season === WA.boardSeason); if (!row) return;
+    const row = L.find((r) => +r.season === boardSeason()); if (!row) return;
     const a = h('span', '', fmt(row.km_per_team)); mark(a, 'league', 'km_per_team', { season: row.season });
     const b = h('span', '', f1(row.b2b_per_team)); mark(b, 'league', 'b2b_per_team', { season: row.season });
     el.append('League average ', a, ' km · ', b, ' back-to-backs');
@@ -404,7 +415,7 @@
   dash.draw('board', (tbody) => {
     const B = get('travel_board');
     if (!B) { tbody.replaceChildren(); return; }
-    const b = B.filter((r) => +r.season === WA.boardSeason);
+    const b = B.filter((r) => +r.season === boardSeason());
     const k = WA.sort;
     if (k === 'team') b.sort((x, y) => (WA.dir > 0 ? d3.ascending(x.team, y.team) : d3.descending(x.team, y.team)));
     else b.sort((x, y) => (WA.dir < 0 ? +y[k] - +x[k] : +x[k] - +y[k]));
@@ -676,6 +687,31 @@
     svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
       .on('pointermove', (ev) => { const [px, py] = pointer(el, ev); const s = x.invert(px); const r = d3.least(rows, (q) => Math.abs(q.season - s)); focus.style('display', null).attr('cx', x(r.season)).attr('cy', y(r.v)); tt.show([`${r.season} season`, `Home teams won ${f1(r.v)}%`], px, py); })
       .on('pointerleave', () => { tt.hide(); focus.style('display', 'none'); });
+  });
+
+  // ---------- finding 07: the Leota et al. (2026) replication ----------
+  const STUDY_ROWS = [['home', 'eastward jet lag', 'Home, flew east'], ['away', '7-day miles (per 1,000)', 'Away, per 1,000 mi']];
+  dash.draw('stat-study', (el) => {
+    const L = get('leota'); if (!L) { placeholder(el, 'leota'); return; }
+    const f = (smp) => L.find((r) => r.side === 'home' && r.term === 'eastward jet lag' && r.sample === smp);
+    const a = f('2007-2016'), b = f('2024-2026'); if (!a || !b) { el.replaceChildren(); return; }
+    statLine(el, [{ value: +a.beta, f: sgn, tone: 'hot', source: 'leota', field: 'beta', where: { sample: a.sample, side: 'home', term: a.term } }, { arrow: true },
+      { value: +b.beta, f: sgn, tone: 'cool', source: 'leota', field: 'beta', where: { sample: b.sample, side: 'home', term: b.term } },
+      { text: 'points of margin for home teams just back from flying east: 2007–16, then 2024–26' }]);
+  });
+  dash.draw('study', (el) => {
+    const L = get('leota'); if (!L) { placeholder(el, 'leota'); return; }
+    const order = ['2007-2024 (paper)', '2007-2016', '2017-2023', '2024-2026'];
+    const rows = [];
+    for (const [side, term, lab] of STUDY_ROWS) for (const smp of order) {
+      const r = L.find((x) => x.side === side && x.term === term && x.sample === smp);
+      if (r) rows.push({ ...r, est: +r.beta, key: `${lab} · ${smp.replace(/-20/g, '–').replace(' (paper)', ' (paper)')}` });
+    }
+    dots(el, {
+      rows, key: (r) => r.key, color: (r) => (+r.p < 0.05 ? C.orange : C.blue), xFmt: (v) => (v > 0 ? '+' : '') + v,
+      tipLines: (r) => [r.key, `${sgn(r.est)} points of margin`, ci(r), `p = ${(+r.p).toFixed(3)} · ${fmt(+r.n_term)} ${r.term.startsWith('7-day') ? 'games' : 'games with jet lag'}`],
+      aria: 'Dot chart: point margin effect of eastward jet lag for home teams and of recent travel for away teams, by era',
+    });
   });
 
   // ---------- listeners (outside drawings: listen and set class only) ----------

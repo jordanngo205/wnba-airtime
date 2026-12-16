@@ -1,0 +1,92 @@
+[sample] 2007-2024 excl. 2020: 3604 games (paper: 3489), 7208 team-games
+
+[means] point differential by jet lag (paper: home east +0.69, none +2.55, west +4.04; away east -1.94, none -2.50, west -3.41)
+                mean    std  count
+is_home jetlag                    
+0       east   -1.94  12.82    236
+        none   -2.48  13.09   3110
+        west   -3.43  13.41    258
+1       east    0.66  14.35    160
+        none    2.53  13.03   3284
+        west    3.86  13.03    160
+
+[away conceded per 1,000 miles, raw units] +0.32 pts (95% CI -0.02 to +0.66, p=0.068); paper: +0.37
+
+[home court] 2007-2024: slope -0.48 pts of home win% per season; first 54.1, last 52.5
+
+[home court] 2007-2026: slope -0.43 pts of home win% per season; first 54.1, last 53.9
+
+[home win% by season] 2003: 63.0, 2004: 62.9, 2005: 64.2, 2006: 61.0, 2007: 54.1, 2008: 64.0, 2009: 64.3, 2010: 58.8, 2011: 62.0, 2012: 58.6, 2013: 60.8, 2014: 57.8, 2015: 61.8, 2016: 55.4, 2017: 59.3, 2018: 54.2, 2019: 60.8, 2021: 53.6, 2022: 54.6, 2023: 52.1, 2024: 52.5, 2025: 55.9, 2026: 53.9
+
+[models]
+                     sample                 model side  outcome                    term   beta     lo     hi     p  n_term    n
+2007-2024 (paper's seasons)         mixed (paper) home   margin             7-day miles  0.012 -0.022  0.047 0.489    3497 3497
+2007-2024 (paper's seasons)         mixed (paper) home   margin        eastward jet lag -0.136 -0.285  0.013 0.073     160 3497
+2007-2024 (paper's seasons)         mixed (paper) home   margin        westward jet lag  0.011 -0.135  0.158 0.881     160 3497
+2007-2024 (paper's seasons) fixed effects, points home   margin 7-day miles (per 1,000)  0.163 -0.226  0.553 0.411    3497 3497
+2007-2024 (paper's seasons) fixed effects, points home   margin        eastward jet lag -2.047 -4.299  0.205 0.075     160 3497
+2007-2024 (paper's seasons) fixed effects, points home   margin        westward jet lag -0.230 -2.260  1.799 0.824     160 3497
+2007-2024 (paper's seasons)         mixed (paper) home conceded             7-day miles -0.026 -0.061  0.009 0.152    3497 3497
+2007-2024 (paper's seasons)         mixed (paper) away   margin             7-day miles -0.022 -0.054  0.009 0.160    3503 3503
+2007-2024 (paper's seasons)         mixed (paper) away   margin        eastward jet lag -0.021 -0.139  0.097 0.730     236 3503
+2007-2024 (paper's seasons)         mixed (paper) away   margin        westward jet lag  0.046 -0.067  0.159 0.427     258 3503
+2007-2024 (paper's seasons) fixed effects, points away   margin 7-day miles (per 1,000) -0.209 -0.626  0.209 0.327    3503 3503
+2007-2024 (paper's seasons) fixed effects, points away   margin        eastward jet lag -0.120 -1.882  1.643 0.894     236 3503
+2007-2024 (paper's seasons) fixed effects, points away   margin        westward jet lag  0.620 -1.007  2.247 0.455     258 3503
+2007-2024 (paper's seasons)         mixed (paper) away conceded             7-day miles  0.031 -0.002  0.064 0.068    3503 3503
+                  2007-2026         mixed (paper) home   margin             7-day miles  0.007 -0.024  0.039 0.650    4098 4098
+                  2007-2026         mixed (paper) home   margin        eastward jet lag -0.105 -0.243  0.033 0.136     184 4098
+                  2007-2026         mixed (paper) home   margin        westward jet lag -0.030 -0.164  0.104 0.664     191 4098
+                  2007-2026 fixed effects, points home   margin 7-day miles (per 1,000)  0.078 -0.283  0.439 0.672    4098 4098
+                  2007-2026 fixed effects, points home   margin        eastward jet lag -1.511 -3.637  0.614 0.163     184 4098
+                  2007-2026 fixed effects, points home   margin        westward jet lag -0.664 -2.503  1.174 0.479     191 4098
+                  2007-2026         mixed (paper) home conceded             7-day miles -0.022 -0.054  0.010 0.181    4098 4098
+                  2007-2026         mixed (paper) away   margin             7-day miles -0.015 -0.044  0.014 0.301    4106 4106
+                  2007-2026         mixed (paper) away   margin        eastward jet lag -0.082 -0.188  0.023 0.127     291 4106
+                  2007-2026         mixed (paper) away   margin        westward jet lag  0.028 -0.074  0.130 0.592     312 4106
+                  2007-2026 fixed effects, points away   margin 7-day miles (per 1,000) -0.114 -0.502  0.273 0.563    4106 4106
+                  2007-2026 fixed effects, points away   margin        eastward jet lag -1.040 -2.679  0.599 0.214     291 4106
+                  2007-2026 fixed effects, points away   margin        westward jet lag  0.367 -1.099  1.834 0.623     312 4106
+                  2007-2026         mixed (paper) away conceded             7-day miles  0.028 -0.002  0.058 0.071    4106 4106
+                  2007-2016         mixed (paper) home   margin             7-day miles  0.031 -0.015  0.077 0.187    2040 2040
+                  2007-2016         mixed (paper) home   margin        eastward jet lag -0.240 -0.443 -0.036 0.021      87 2040
+                  2007-2016         mixed (paper) home   margin        westward jet lag  0.059 -0.142  0.260 0.563      89 2040
+                  2007-2016 fixed effects, points home   margin 7-day miles (per 1,000)  0.422 -0.103  0.946 0.115    2040 2040
+                  2007-2016 fixed effects, points home   margin        eastward jet lag -3.205 -6.108 -0.301 0.031      87 2040
+                  2007-2016 fixed effects, points home   margin        westward jet lag  0.128 -2.373  2.629 0.920      89 2040
+                  2007-2016         mixed (paper) home conceded             7-day miles -0.037 -0.084  0.009 0.115    2040 2040
+                  2007-2016         mixed (paper) away   margin             7-day miles -0.048 -0.091 -0.006 0.025    2046 2046
+                  2007-2016         mixed (paper) away   margin        eastward jet lag -0.024 -0.185  0.136 0.767     131 2046
+                  2007-2016         mixed (paper) away   margin        westward jet lag  0.116 -0.040  0.273 0.145     139 2046
+                  2007-2016 fixed effects, points away   margin 7-day miles (per 1,000) -0.462 -1.013  0.090 0.101    2046 2046
+                  2007-2016 fixed effects, points away   margin        eastward jet lag -0.218 -2.554  2.119 0.855     131 2046
+                  2007-2016 fixed effects, points away   margin        westward jet lag  1.426 -0.813  3.664 0.212     139 2046
+                  2007-2016         mixed (paper) away conceded             7-day miles  0.039 -0.004  0.083 0.076    2046 2046
+                  2017-2023         mixed (paper) home   margin             7-day miles -0.002 -0.060  0.055 0.940    1223 1223
+                  2017-2023         mixed (paper) home   margin        eastward jet lag -0.033 -0.273  0.208 0.790      61 1223
+                  2017-2023         mixed (paper) home   margin        westward jet lag -0.082 -0.318  0.155 0.499      59 1223
+                  2017-2023 fixed effects, points home   margin 7-day miles (per 1,000) -0.133 -0.777  0.512 0.686    1223 1223
+                  2017-2023 fixed effects, points home   margin        eastward jet lag -0.555 -4.558  3.447 0.786      61 1223
+                  2017-2023 fixed effects, points home   margin        westward jet lag -1.219 -4.930  2.491 0.520      59 1223
+                  2017-2023         mixed (paper) home conceded             7-day miles -0.015 -0.076  0.046 0.635    1223 1223
+                  2017-2023         mixed (paper) away   margin             7-day miles  0.010 -0.041  0.062 0.695    1223 1223
+                  2017-2023         mixed (paper) away   margin        eastward jet lag -0.039 -0.235  0.158 0.700      82 1223
+                  2017-2023         mixed (paper) away   margin        westward jet lag -0.072 -0.250  0.107 0.431     100 1223
+                  2017-2023 fixed effects, points away   margin 7-day miles (per 1,000)  0.104 -0.613  0.821 0.776    1223 1223
+                  2017-2023 fixed effects, points away   margin        eastward jet lag  0.017 -3.037  3.070 0.991      82 1223
+                  2017-2023 fixed effects, points away   margin        westward jet lag -1.053 -3.645  1.539 0.426     100 1223
+                  2017-2023         mixed (paper) away conceded             7-day miles  0.018 -0.039  0.075 0.530    1223 1223
+       2024-2026 (charters)         mixed (paper) home   margin             7-day miles -0.027 -0.096  0.043 0.453     835  835
+       2024-2026 (charters)         mixed (paper) home   margin        eastward jet lag  0.085 -0.224  0.393 0.590      36  835
+       2024-2026 (charters)         mixed (paper) home   margin        westward jet lag -0.082 -0.367  0.202 0.570      43  835
+       2024-2026 (charters) fixed effects, points home   margin 7-day miles (per 1,000) -0.377 -1.177  0.423 0.356     835  835
+       2024-2026 (charters) fixed effects, points home   margin        eastward jet lag  1.563 -3.254  6.381 0.525      36  835
+       2024-2026 (charters) fixed effects, points home   margin        westward jet lag -1.176 -5.075  2.724 0.554      43  835
+       2024-2026 (charters)         mixed (paper) home conceded             7-day miles -0.001 -0.075  0.073 0.974     835  835
+       2024-2026 (charters)         mixed (paper) away   margin             7-day miles  0.014 -0.049  0.077 0.666     837  837
+       2024-2026 (charters)         mixed (paper) away   margin        eastward jet lag -0.263 -0.465 -0.060 0.011      78  837
+       2024-2026 (charters)         mixed (paper) away   margin        westward jet lag -0.033 -0.247  0.181 0.764      73  837
+       2024-2026 (charters) fixed effects, points away   margin 7-day miles (per 1,000)  0.290 -0.533  1.113 0.490     837  837
+       2024-2026 (charters) fixed effects, points away   margin        eastward jet lag -3.862 -7.168 -0.556 0.022      78  837
+       2024-2026 (charters) fixed effects, points away   margin        westward jet lag -0.065 -2.977  2.847 0.965      73  837
+       2024-2026 (charters)         mixed (paper) away conceded             7-day miles  0.004 -0.063  0.071 0.910     837  837
